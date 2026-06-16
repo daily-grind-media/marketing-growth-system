@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DGM Marketing Growth System</title>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800&family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --copper:#BB725A;--copper-l:#CC8B75;--copper-d:#9A5A44;
+  --charcoal:#111;--dark:#1A1A1A;--dark2:#222;--dark3:#2A2A2A;
+  --silver:#91928F;--silver-d:#5a5b59;--white:#fff;
+  --border:rgba(255,255,255,0.06);--border-c:rgba(187,114,90,0.28);
+  --r:14px;--rs:9px;
+  --D:'League Spartan',sans-serif;
+  --I:'Bebas Neue',sans-serif;
+  --B:'Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--charcoal);color:var(--white);font-family:var(--B);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--charcoal);}::-webkit-scrollbar-thumb{background:var(--copper-d);border-radius:99px;}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#050505,#130a07 60%,#1a0e0a);border-bottom:1px solid var(--border-c);padding:16px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.hdr-l{display:flex;align-items:center;gap:14px;}
+.logo{width:38px;height:38px;border-radius:9px;border:1px solid var(--border-c);background:linear-gradient(135deg,#1a0e0a,#2a1510);display:flex;align-items:center;justify-content:center;}
+.logo svg{width:19px;height:19px;stroke:var(--copper-l);}
+.hdr-text h1{font-family:var(--D);font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;}
+.hdr-text p{font-size:10px;color:var(--silver);letter-spacing:.04em;margin-top:1px;}
+.hdr-r{display:flex;align-items:center;gap:10px;}
+.search-w{position:relative;width:220px;}
+.srch{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:7px 12px 7px 32px;font-family:var(--B);font-size:12px;color:var(--white);outline:none;transition:border-color .15s;}
+.srch::placeholder{color:var(--silver-d);}
+.srch:focus{border-color:var(--border-c);}
+.srch-ic{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:13px;height:13px;stroke:var(--silver);pointer-events:none;}
+.badge{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 11px;border-radius:99px;background:linear-gradient(135deg,var(--copper-d),var(--copper));color:#fff;}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:236px 1fr;min-height:calc(100vh - 62px);}
+.nav{background:#0c0c0c;border-right:1px solid var(--border);padding:18px 0;position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto;}
+.nav::-webkit-scrollbar{width:3px;}
+.nav::-webkit-scrollbar-thumb{background:var(--copper-d);}
+.ng{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-d);padding:12px 18px 5px;}
+.ni{display:block;padding:7px 18px;font-size:12px;color:rgba(255,255,255,.6);text-decoration:none;border-left:2px solid transparent;transition:all .15s;line-height:1.3;}
+.ni:hover{color:var(--white);background:rgba(255,255,255,.04);border-left-color:var(--copper);}
+.ni.act{color:var(--copper-l);border-left-color:var(--copper);background:rgba(187,114,90,.08);}
+.nn{font-family:var(--I);font-size:11px;color:var(--copper);margin-right:6px;letter-spacing:.03em;}
+
+/* MAIN */
+main{padding:36px 46px 80px;max-width:1080px;}
+
+/* HERO */
+.hero{padding:40px 0 32px;border-bottom:1px solid var(--border);margin-bottom:36px;}
+.hero-ey{font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);margin-bottom:14px;}
+.hero-t{font-family:var(--D);font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--white);margin-bottom:10px;}
+.hero-t span{color:var(--copper-l);}
+.hero-s{font-size:15px;color:rgba(255,255,255,.58);max-width:600px;line-height:1.7;}
+.hero-m{display:flex;gap:22px;margin-top:22px;flex-wrap:wrap;}
+.hmi{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--silver);display:flex;align-items:center;gap:6px;}
+.hmd{width:5px;height:5px;border-radius:50%;background:var(--copper);}
+
+/* CONTROL BAR */
+.cbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:11px 16px;background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);}
+.cbar-l{font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--silver);}
+.cbar-r{display:flex;gap:8px;}
+.cb{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:6px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--silver);transition:all .15s;}
+.cb:hover{border-color:var(--border-c);color:var(--copper-l);}
+.cb.p{background:linear-gradient(135deg,var(--copper-d),var(--copper));border-color:transparent;color:#fff;}
+
+/* ACCORDION */
+.acc{background:var(--dark);border:1px solid var(--border);border-radius:var(--r);margin-bottom:9px;overflow:hidden;transition:border-color .2s;scroll-margin-top:76px;}
+.acc.open{border-color:rgba(187,114,90,.25);}
+.ach{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;cursor:pointer;user-select:none;transition:background .15s;gap:14px;}
+.ach:hover{background:rgba(255,255,255,.02);}
+.al{display:flex;align-items:center;gap:13px;flex:1;min-width:0;}
+.ai{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--copper-d),var(--copper));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ai svg{width:17px;height:17px;stroke:#fff;}
+.am{flex:1;min-width:0;}
+.an{font-family:var(--I);font-size:11px;color:var(--copper);letter-spacing:.05em;margin-bottom:1px;}
+.at{font-family:var(--D);font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--white);}
+.as{font-size:11px;color:var(--silver);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ar{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+.abg{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:99px;}
+.abg-c{background:rgba(187,114,90,.15);color:var(--copper-l);border:1px solid var(--border-c);}
+.abg-g{background:rgba(60,180,80,.1);color:#5ecb72;border:1px solid rgba(60,180,80,.25);}
+.abg-s{background:rgba(255,255,255,.06);color:var(--silver);border:1px solid var(--border);}
+.achv{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:transform .3s,background .15s,color .15s;color:var(--silver);}
+.achv svg{width:13px;height:13px;stroke:currentColor;transition:transform .3s;}
+.acc.open .achv{background:rgba(187,114,90,.15);color:var(--copper-l);border-color:var(--border-c);}
+.acc.open .achv svg{transform:rotate(180deg);}
+.acb{display:none;padding:4px 22px 26px;border-top:1px solid var(--border);animation:sD .22s ease;}
+.acc.open .acb{display:block;}
+@keyframes sD{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+
+/* TYPOGRAPHY WITHIN SECTIONS */
+.sey{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);margin-bottom:6px;margin-top:22px;}
+.st{font-family:var(--D);font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--white);margin-bottom:5px;}
+.ss{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:20px;line-height:1.6;}
+.sdiv{height:1px;background:linear-gradient(90deg,var(--border-c),transparent);margin-bottom:20px;}
+.lc{font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--copper-l);margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border-c);}
+.ls{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--silver);margin:14px 0 7px;}
+p{color:rgba(255,255,255,.72);line-height:1.7;margin-bottom:12px;font-size:13px;}
+strong{color:rgba(255,255,255,.92);font-weight:600;}
+.hl{background:rgba(187,114,90,.1);border-left:3px solid var(--copper);padding:13px 16px;border-radius:0 var(--rs) var(--rs) 0;margin:12px 0;font-size:13px;color:rgba(255,255,255,.82);line-height:1.65;}
+
+/* CARDS */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px;margin:14px 0;}
+.cg3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0;}
+.cg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.card{background:var(--dark3);border:1px solid var(--border);border-radius:var(--r);padding:18px;position:relative;overflow:hidden;transition:border-color .2s;}
+.card:hover{border-color:var(--border-c);}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--copper-d),var(--copper-l));}
+.cl{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);margin-bottom:8px;}
+.cv{font-family:var(--I);font-size:32px;letter-spacing:.02em;color:var(--white);line-height:1;}
+.csb{font-size:11px;color:var(--silver-d);margin-top:4px;}
+
+/* BLOCK */
+.bl{background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:15px 18px;margin-bottom:9px;}
+.blt{font-family:var(--D);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--copper-l);margin-bottom:8px;}
+.bl ul{list-style:none;display:flex;flex-direction:column;gap:5px;}
+.bl ul li{font-size:13px;color:rgba(255,255,255,.78);display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.bl ul li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--copper);flex-shrink:0;margin-top:5px;}
+
+/* PROMPT BOX */
+.pb{background:#080808;border:1px solid var(--border-c);border-radius:var(--rs);padding:16px 18px;margin:10px 0;position:relative;}
+.pbl{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);margin-bottom:9px;display:flex;align-items:center;gap:7px;}
+.pbl svg{width:11px;height:11px;stroke:var(--copper);}
+.pt{font-family:'Courier New',monospace;font-size:12px;color:rgba(255,255,255,.78);line-height:1.75;white-space:pre-wrap;word-break:break-word;padding-right:56px;}
+.cpb{position:absolute;top:11px;right:11px;background:rgba(187,114,90,.15);border:1px solid var(--border-c);color:var(--copper-l);font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:6px;cursor:pointer;transition:all .15s;}
+.cpb:hover{background:rgba(187,114,90,.3);}
+.cpb.ok{color:#5ecb72;border-color:rgba(60,180,80,.3);background:rgba(60,180,80,.08);}
+
+/* TOOL BADGE ON PROMPT */
+.tool-tag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-right:4px;}
+.tt-p{background:rgba(60,130,255,.1);color:#7aabff;border:1px solid rgba(60,130,255,.25);}
+.tt-c{background:rgba(187,114,90,.12);color:var(--copper-l);border:1px solid var(--border-c);}
+.tt-g{background:rgba(100,200,100,.1);color:#7ed87e;border:1px solid rgba(100,200,100,.25);}
+
+/* PROMPT FILTER */
+.pf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.pf-btn{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px;border-radius:99px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--silver);transition:all .15s;}
+.pf-btn:hover,.pf-btn.on{border-color:var(--border-c);color:var(--copper-l);background:rgba(187,114,90,.1);}
+
+/* PILLS */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+.pc{background:rgba(187,114,90,.15);color:var(--copper-l);border:1px solid var(--border-c);}
+.pg{background:rgba(60,180,80,.1);color:#5ecb72;border:1px solid rgba(60,180,80,.25);}
+.ps{background:rgba(255,255,255,.06);color:var(--silver);border:1px solid var(--border);}
+.pr{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0;}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;margin:13px 0;}
+.tbl th{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--silver);padding:9px 12px;text-align:left;border-bottom:1px solid var(--border-c);background:rgba(0,0,0,.3);}
+.tbl td{padding:9px 12px;font-size:13px;color:rgba(255,255,255,.8);border-bottom:1px solid var(--border);vertical-align:top;}
+.tbl tr:hover td{background:rgba(255,255,255,.02);}
+
+/* CHECKLIST */
+.clbox{background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:16px;margin:10px 0;}
+.clt{font-family:var(--D);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--copper-l);margin-bottom:11px;padding-bottom:7px;border-bottom:1px solid var(--border-c);}
+.cli{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;}
+.cli:last-child{border-bottom:none;}
+.clb{width:16px;height:16px;border:2px solid var(--silver-d);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;margin-top:2px;}
+.cli.dn .clb{background:var(--copper);border-color:var(--copper);}
+.cli.dn .clb::after{content:'';width:4px;height:7px;border:2px solid white;border-top:none;border-left:none;transform:rotate(45deg) translate(-1px,-1px);}
+.cli.dn .cll{color:var(--silver-d);text-decoration:line-through;}
+.cll{font-size:13px;color:rgba(255,255,255,.82);line-height:1.4;}
+
+/* ROADMAP */
+.rm{display:flex;flex-direction:column;gap:0;margin:18px 0;}
+.rms{display:flex;align-items:flex-start;position:relative;}
+.rms::before{content:'';position:absolute;left:18px;top:38px;bottom:-18px;width:1px;background:linear-gradient(180deg,var(--copper-d),transparent);z-index:0;}
+.rms:last-child::before{display:none;}
+.rmd{width:37px;height:37px;border-radius:50%;background:linear-gradient(135deg,var(--copper-d),var(--copper));display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;box-shadow:0 0 0 3px rgba(187,114,90,.15);}
+.rmd svg{width:15px;height:15px;stroke:#fff;}
+.rmc{padding:7px 0 24px 15px;}
+.rmst{font-family:var(--D);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:2px;}
+.rmss{font-size:12px;color:var(--silver);}
+
+/* FLOW */
+.vfl{display:flex;flex-direction:column;align-items:center;gap:0;margin:20px auto;max-width:480px;}
+.vfn{background:var(--dark2);border:1px solid var(--border);border-radius:var(--r);padding:13px 22px;width:100%;text-align:center;transition:border-color .2s;}
+.vfn:hover{border-color:var(--border-c);}
+.vfn.in{border-color:var(--border-c);background:rgba(187,114,90,.08);}
+.vfnl{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--silver);margin-bottom:3px;}
+.vfnv{font-family:var(--D);font-size:14px;font-weight:700;color:var(--white);}
+.vfnc{font-family:var(--I);font-size:22px;color:var(--copper-l);margin-right:4px;}
+.vfa{height:22px;display:flex;align-items:center;justify-content:center;}
+.vfa svg{width:16px;height:16px;stroke:var(--copper-d);}
+
+/* PLATFORM CARDS */
+.plat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:14px 0;}
+.plat-card{background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:18px;border-top:2px solid var(--copper-d);transition:border-color .15s;}
+.plat-card:hover{border-top-color:var(--copper-l);}
+.plat-name{font-family:var(--D);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:6px;}
+.plat-role{font-size:11px;color:var(--copper-l);margin-bottom:10px;font-family:var(--D);font-weight:600;letter-spacing:.04em;}
+.plat-list{list-style:none;display:flex;flex-direction:column;gap:4px;}
+.plat-list li{font-size:12px;color:rgba(255,255,255,.75);display:flex;align-items:flex-start;gap:7px;}
+.plat-list li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--copper);flex-shrink:0;margin-top:5px;}
+
+/* TIER CARDS */
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0;}
+.tier-card{background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:18px;position:relative;overflow:hidden;}
+.tier-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.tier-card.t1::before{background:linear-gradient(90deg,var(--copper-d),var(--copper-l));}
+.tier-card.t2::before{background:linear-gradient(90deg,var(--silver-d),var(--silver));}
+.tier-card.t3::before{background:linear-gradient(90deg,#333,#555);}
+.tier-label{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;}
+.tier-card.t1 .tier-label{color:var(--copper-l);}
+.tier-card.t2 .tier-label{color:var(--silver);}
+.tier-card.t3 .tier-label{color:#666;}
+.tier-name{font-family:var(--D);font-size:14px;font-weight:800;color:var(--white);margin-bottom:10px;}
+
+/* MONTH CARDS */
+.mo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0;}
+.mo-card{background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:18px;border-bottom:2px solid var(--copper-d);transition:border-color .15s;}
+.mo-card:hover{border-bottom-color:var(--copper-l);}
+.mo-num{font-family:var(--I);font-size:22px;color:var(--copper);margin-bottom:3px;}
+.mo-name{font-family:var(--D);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:8px;}
+
+/* OFFER CARDS */
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:14px 0;}
+.offer-card{background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:16px;border-left:3px solid var(--copper-d);transition:border-color .15s;}
+.offer-card:hover{border-left-color:var(--copper-l);}
+.oc-tier{font-family:var(--D);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);margin-bottom:5px;}
+.oc-name{font-size:13px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.oc-desc{font-size:11px;color:var(--silver);}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;}
+  .nav{display:none;}
+  main{padding:22px 18px 60px;}
+  .cg3,.tier-grid,.mo-grid{grid-template-columns:1fr 1fr;}
+  .cg2{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-l">
+    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+    <div class="hdr-text"><h1>DGM Marketing Growth System</h1><p>Internal Authority, Content & Lead Generation Operating System</p></div>
+  </div>
+  <div class="hdr-r">
+    <div class="search-w">
+      <svg class="srch-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="srch" type="text" placeholder="Search sections…" oninput="srchSec(this.value)"/>
+    </div>
+    <div class="badge">Internal Playbook</div>
+  </div>
+</header>
+<div class="layout">
+<nav class="nav">
+  <div class="ng">Foundation</div>
+  <a href="#s-brand" class="ni" onclick="oa('s-brand')"><span class="nn">00</span>DGM Brand Context</a>
+  <a href="#s-market" class="ni" onclick="oa('s-market')"><span class="nn">01</span>Core Market Focus</a>
+  <a href="#s-pos" class="ni" onclick="oa('s-pos')"><span class="nn">02</span>DGM Positioning</a>
+<a href="#s-flywheel" class="ni" onclick="oa('s-flywheel')"><span class="nn">★</span>Content Flywheel</a>
+  <a href="#s-monthly-engine" class="ni" onclick="oa('s-monthly-engine')"><span class="nn">★</span>Monthly Plan Generator</a>
+    <div class="ng">Monthly Engine</div>
+  <a href="#s-pillars" class="ni" onclick="oa('s-pillars')"><span class="nn">03</span>Content Pillars</a>
+  <a href="#s-research" class="ni" onclick="oa('s-research')"><span class="nn">04</span>Monthly Research Engine</a>
+  <a href="#s-strategy" class="ni" onclick="oa('s-strategy')"><span class="nn">05</span>Monthly Strategy Engine</a>
+  <a href="#s-campaign" class="ni" onclick="oa('s-campaign')"><span class="nn">06</span>Monthly Campaign Engine</a>
+  <div class="ng">Content System</div>
+  <a href="#s-contentday" class="ni" onclick="oa('s-contentday')"><span class="nn">07</span>Content Day System</a>
+  <a href="#s-platforms" class="ni" onclick="oa('s-platforms')"><span class="nn">08</span>Platform Playbooks</a>
+  <a href="#s-casestudy" class="ni" onclick="oa('s-casestudy')"><span class="nn">09</span>Case Study Repurposing</a>
+  <a href="#s-multiply" class="ni" onclick="oa('s-multiply')"><span class="nn">10</span>Content Multiplication</a>
+  <div class="ng">Growth</div>
+  <a href="#s-offers" class="ni" onclick="oa('s-offers')"><span class="nn">11</span>Offer Promotion</a>
+  <a href="#s-leads" class="ni" onclick="oa('s-leads')"><span class="nn">12</span>Lead Generation Engine</a>
+  <a href="#s-website" class="ni" onclick="oa('s-website')"><span class="nn">13</span>Monthly Website Authority</a>
+  <a href="#s-90day" class="ni" onclick="oa('s-90day')"><span class="nn">14</span>90-Day Growth Roadmap</a>
+  <a href="#s-6mo" class="ni" onclick="oa('s-6mo')"><span class="nn">15</span>6-Month Growth Roadmap</a>
+  <div class="ng">Resources</div>
+  <a href="#s-prompts" class="ni" onclick="oa('s-prompts')"><span class="nn">16</span>Master AI Prompt Library</a>
+</nav>
+<main>
+<div class="hero">
+  <div class="hero-ey">Daily Grind Media · Internal Command Center · Version 1</div>
+  <h2 class="hero-t">Marketing <span>Growth</span><br>System</h2>
+  <p class="hero-s">The internal playbook that answers every question about what we're promoting, what we're creating, how we distribute it, and what our next move is — every month.</p>
+  <div class="hero-m">
+    <div class="hmi"><div class="hmd"></div>16 Operational Sections</div>
+    <div class="hmi"><div class="hmd"></div>45+ AI Prompts</div>
+    <div class="hmi"><div class="hmd"></div>Monthly Execution System</div>
+    <div class="hmi"><div class="hmd"></div>San Diego · Daily Grind Media</div>
+  </div>
+</div>
+<div class="cbar">
+  <div class="cbar-l">16 sections · Click any to expand</div>
+  <div class="cbar-r">
+    <button class="cb" onclick="caAll()">Collapse All</button>
+    <button class="cb p" onclick="exAll()">Expand All</button>
+  </div>
+</div>
+<!-- S00: BRAND CONTEXT -->
+<div class="acc" id="s-brand">
+  <div class="ach" onclick="ta('s-brand')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="am"><div class="an">00</div><div class="at">DGM Brand Context</div><div class="as">Foundation prompt context for every AI interaction in this system</div></div></div>
+    <div class="ar"><span class="abg abg-c">Foundation</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 00</div><div class="st">DGM Brand Context</div><div class="ss">This section is the foundation for every AI prompt in this system. Always paste this at the top of any Claude, ChatGPT, or Perplexity session before running any prompt from this playbook.</div><div class="sdiv"></div>
+    <div class="hl">Daily Grind Media is a premium content, branding, marketing, authority-building, and client acquisition company based in San Diego, California. We help expertise-driven businesses document knowledge, build authority, create trust, increase visibility, and develop marketing systems that generate opportunities. We do not simply create content. We help businesses build Authority, Trust, Visibility, Lead Generation Systems, Client Acquisition Assets, and Marketing Infrastructure.</div>
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Master DGM Brand Context — Paste at the start of every session</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">BRAND CONTEXT — DAILY GRIND MEDIA
+
+Company: Daily Grind Media
+Location: San Diego, California
+Type: Premium content, branding, marketing, and client acquisition agency
+
+WHO WE ARE:
+Daily Grind Media helps expertise-driven businesses document knowledge, build authority, create trust, increase visibility, and develop marketing systems that generate real opportunities. We do not simply create content. We transform expertise into authority.
+
+WHAT WE BUILD FOR CLIENTS:
+- Authority positioning in their market
+- Trust through consistent, high-quality content
+- Visibility across platforms that matter to their audience
+- Lead generation systems that attract qualified prospects
+- Client acquisition assets and marketing infrastructure
+- Marketing systems that compound over time
+
+BRAND VOICE:
+Strategic · Premium · Professional · Educational · Direct · Confident · Results-Oriented
+
+WHAT WE AVOID:
+- Generic agency language
+- Marketing buzzwords or hype
+- Clickbait or sensationalism
+- Overly salesy or pushy messaging
+- Low-quality content that does not serve the audience
+
+DESIGN & VISUAL IDENTITY:
+Black · White · Bronze/Copper (#BB725A) · Premium · Clean · Modern · High-end
+
+CORE MARKETS WE SERVE:
+Primary: Fitness professionals, wellness businesses, entrepreneurs, personal brands, local service businesses
+Secondary: Professional services, corporate/B2B, real estate, luxury brands
+Future: Healthcare, regional brands, multi-location businesses
+
+Use this context at the start of every strategy, content, and campaign prompt in this system.</div>
+    </div>
+    <div class="lc">Brand Voice — What We Sound Like</div>
+    <div class="cg3">
+      <div class="card"><div class="cl">We Are</div><div class="bl" style="border:none;padding:4px 0;background:none;margin:0;"><ul><li>Strategic and intentional</li><li>Premium without being pretentious</li><li>Educational and direct</li><li>Confident about what we deliver</li><li>Results-focused in all messaging</li></ul></div></div>
+      <div class="card"><div class="cl">We Say</div><div class="bl" style="border:none;padding:4px 0;background:none;margin:0;"><ul><li>"We transform expertise into authority"</li><li>"Marketing that compounds over time"</li><li>"Systems that generate opportunities"</li><li>"We do not sell content. We build assets."</li><li>"Authority requires consistency"</li></ul></div></div>
+      <div class="card"><div class="cl">We Never Say</div><div class="bl" style="border:none;padding:4px 0;background:none;margin:0;"><ul><li>Synergy / leverage / pivot</li><li>Crushing it / killing it</li><li>"Going viral" as a goal</li><li>Bland value propositions</li><li>Overpromised, underdelivered claims</li></ul></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S01: MARKET FOCUS -->
+<div class="acc" id="s-market">
+  <div class="ach" onclick="ta('s-market')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg></div><div class="am"><div class="an">01</div><div class="at">Core Market Focus</div><div class="as">Three-tier market framework — current focus, growth markets, future expansion</div></div></div>
+    <div class="ar"><span class="abg abg-c">Strategy</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 01</div><div class="st">Core Market Focus</div><div class="ss">Three tiers of market opportunity — where to focus now, where to grow next, and where to expand later.</div><div class="sdiv"></div>
+    <div class="tier-grid">
+      <div class="tier-card t1">
+        <div class="tier-label">Tier 1 — Current Focus</div>
+        <div class="tier-name">Fitness, Entrepreneurs & Personal Brands</div>
+        <div class="bl" style="border:none;padding:0;background:none;margin-bottom:10px;"><ul><li>Fitness professionals & wellness businesses</li><li>Entrepreneurs building personal brands</li><li>Local service businesses in San Diego</li><li>Coaches, trainers, and consultants</li></ul></div>
+        <div class="lc" style="margin-top:10px;">Why DGM Wins Here</div>
+        <p style="font-size:12px;margin:0;">Deep portfolio, existing relationships, and a content system built around expertise capture. These markets understand the value of authority content and invest in it.</p>
+        <div class="pr" style="margin-top:8px;"><span class="pill pc">Podcast Authority</span><span class="pill pc">Reels</span><span class="pill pc">Case Studies</span></div>
+      </div>
+      <div class="tier-card t2">
+        <div class="tier-label">Tier 2 — Growth Markets</div>
+        <div class="tier-name">Professional Services, Real Estate & B2B</div>
+        <div class="bl" style="border:none;padding:0;background:none;margin-bottom:10px;"><ul><li>Professional service providers (law, finance, medical)</li><li>Real estate professionals and brokerages</li><li>Corporate and B2B companies in San Diego</li><li>Luxury and high-end service businesses</li></ul></div>
+        <div class="lc" style="margin-top:10px;">Growth Opportunity</div>
+        <p style="font-size:12px;margin:0;">These markets are underserved by premium content agencies. High budgets, long client lifetime value, and strong referral networks make them ideal for DGM's retainer model.</p>
+        <div class="pr" style="margin-top:8px;"><span class="pill ps">Authority Content</span><span class="pill ps">Thought Leadership</span><span class="pill ps">LinkedIn</span></div>
+      </div>
+      <div class="tier-card t3">
+        <div class="tier-label">Tier 3 — Future Expansion</div>
+        <div class="tier-name">Healthcare, Regional & Multi-Location</div>
+        <div class="bl" style="border:none;padding:0;background:none;margin-bottom:10px;"><ul><li>Healthcare practices and medical professionals</li><li>Regional and multi-location businesses</li><li>Franchise organizations expanding locally</li><li>Large-scale brand campaigns</li></ul></div>
+        <div class="lc" style="margin-top:10px;">Long-Term Positioning</div>
+        <p style="font-size:12px;margin:0;">Requires case studies and portfolio depth in lower tiers first. Build toward these with DGM OS, team expansion, and documented systems that scale across multiple clients simultaneously.</p>
+        <div class="pr" style="margin-top:8px;"><span class="pill ps">Scale</span><span class="pill ps">Systems</span><span class="pill ps">Team Expansion</span></div>
+      </div>
+    </div>
+    <div class="lc">Market Opportunities by Type</div>
+    <table class="tbl">
+      <thead><tr><th>Market</th><th>Content Opportunity</th><th>Authority Opportunity</th><th>DGM Service</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fitness Professionals</strong></td><td>Podcast, reels, transformation content, client wins</td><td>Niche thought leadership, trainer positioning</td><td>Podcast retainer, content system, lead gen</td></tr>
+        <tr><td><strong>Entrepreneurs</strong></td><td>Build-in-public, behind the scenes, frameworks</td><td>Industry opinions, personal brand positioning</td><td>Monthly content, authority platform</td></tr>
+        <tr><td><strong>Local Business</strong></td><td>Behind-the-scenes, team culture, local authority</td><td>Community thought leadership, event coverage</td><td>Brand identity, social content, website</td></tr>
+        <tr><td><strong>Real Estate</strong></td><td>Market updates, client journeys, neighborhood content</td><td>Market authority, agent positioning</td><td>Video content, lead magnets, funnels</td></tr>
+        <tr><td><strong>Professional Services</strong></td><td>Educational content, FAQ series, case studies</td><td>LinkedIn thought leadership, speaking</td><td>LinkedIn system, blog, authority content</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S02: POSITIONING -->
+<div class="acc" id="s-pos">
+  <div class="ach" onclick="ta('s-pos')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div class="am"><div class="an">02</div><div class="at">DGM Positioning</div><div class="as">What we sell, who we serve, our differentiators, and messaging pillars</div></div></div>
+    <div class="ar"><span class="abg abg-c">Foundation</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 02</div><div class="st">DGM Positioning</div><div class="ss">Our positioning in the market — what makes Daily Grind Media different from every other content agency in San Diego.</div><div class="sdiv"></div>
+    <div class="hl" style="font-size:15px;font-weight:600;line-height:1.6;">"We do not sell content.<br>We help businesses transform expertise into authority, visibility, trust, and client acquisition."</div>
+    <div class="cg3" style="margin-top:16px;">
+      <div class="card"><div class="cl">What DGM Sells</div><div class="bl" style="border:none;padding:4px 0;background:none;margin:4px 0 0;"><ul><li>Authority positioning systems</li><li>Content production retainers</li><li>Podcast Authority System</li><li>Brand identity and design</li><li>Website and funnel development</li><li>Client acquisition systems</li><li>Monthly content ecosystems</li></ul></div></div>
+      <div class="card"><div class="cl">What DGM Does NOT Sell</div><div class="bl" style="border:none;padding:4px 0;background:none;margin:4px 0 0;"><ul><li>One-off content with no strategy</li><li>Cheap, volume-over-quality content</li><li>Social media management without purpose</li><li>Generic marketing packages</li><li>Services without measurable positioning outcomes</li></ul></div></div>
+      <div class="card"><div class="cl">Who DGM Serves</div><div class="bl" style="border:none;padding:4px 0;background:none;margin:4px 0 0;"><ul><li>Expertise-driven businesses</li><li>Professionals building authority</li><li>Founders and coaches scaling with content</li><li>Local businesses wanting premium positioning</li><li>Clients willing to invest in long-term growth</li></ul></div></div>
+    </div>
+    <div class="lc">Core Messaging Pillars</div>
+    <div class="cg2">
+      <div class="bl"><div class="blt">Pillar 1 — Expertise Capture</div><p style="margin:0;font-size:12px;">Every business owner has more expertise than they've ever shared publicly. Our job is to capture it, organize it, and distribute it in a way that builds real authority in their market.</p></div>
+      <div class="bl"><div class="blt">Pillar 2 — Authority Over Time</div><p style="margin:0;font-size:12px;">Authority is not built in a day. It is the compound result of consistent, high-quality content that demonstrates real expertise and real results. We build the system for that.</p></div>
+      <div class="bl"><div class="blt">Pillar 3 — Content That Works</div><p style="margin:0;font-size:12px;">Content should generate leads, build trust, and create opportunities — not just views and likes. Every piece of content we produce has a strategic role in a larger system.</p></div>
+      <div class="bl"><div class="blt">Pillar 4 — Systems Over Hustle</div><p style="margin:0;font-size:12px;">We build marketing systems, not one-time campaigns. When the system is built, content generates opportunities every month without requiring more effort from the client.</p></div>
+    </div>
+    <div class="lc">Authority Positioning Statement</div>
+    <div class="bl"><ul><li>DGM is the only agency in San Diego that turns expertise-driven businesses into recognized authorities through a complete content and client acquisition ecosystem.</li><li>We are not a social media agency. We are not a video production company. We are a marketing infrastructure builder.</li><li>Our clients don't just look good online — they become the go-to expert in their space.</li></ul></div>
+  </div>
+</div>
+<!-- FLYWHEEL + ASSET MATRIX -->
+<div class="acc" id="s-flywheel">
+  <div class="ach" onclick="ta('s-flywheel')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div><div class="am"><div class="an">★</div><div class="at">DGM Content Flywheel</div><div class="as">How DGM turns expertise into authority — and authority into opportunity, every month</div></div></div>
+    <div class="ar"><span class="abg abg-g">Centerpiece</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Core Visual — The System</div><div class="st">DGM Content Flywheel</div><div class="ss">Every input becomes an asset. Every asset becomes an opportunity. Every opportunity feeds the next cycle. This is the loop that compounds over time.</div><div class="sdiv"></div>
+    <div class="hl" style="font-size:14px;font-weight:600;line-height:1.7;">"Most agencies create content. DGM builds a compounding system where every piece of expertise captured creates the next lead, the next client, and the next case study — automatically feeding the flywheel again."</div>
+
+    <!-- FLYWHEEL VISUAL -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0;">
+      <!-- LEFT: the loop -->
+      <div>
+        <div class="lc">The Perpetual Loop</div>
+        <div class="vfl" style="max-width:100%;">
+          <div class="vfn in"><div class="vfnl">Input</div><div class="vfnv">Research + Strategy</div></div>
+          <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+          <div class="vfn"><div class="vfnl">Capture</div><div class="vfnv">Content Day or Podcast Session</div></div>
+          <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+          <div class="vfn"><div class="vfnl">Process</div><div class="vfnv">Transcript → AI Processing (Claude + GPT)</div></div>
+          <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+          <div class="vfn"><div class="vfnl">Distribute</div><div class="vfnv">Blogs · Social · Email · Lead Magnets</div></div>
+          <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+          <div class="vfn"><div class="vfnl">Convert</div><div class="vfnv">Landing Pages · Lead Generation</div></div>
+          <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+          <div class="vfn"><div class="vfnl">Close</div><div class="vfnv">New Clients</div></div>
+          <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+          <div class="vfn" style="border-color:var(--border-c);background:rgba(187,114,90,.08);"><div class="vfnl">Compound</div><div class="vfnv">Case Studies → Back Into Content ↺</div></div>
+        </div>
+      </div>
+      <!-- RIGHT: what it produces -->
+      <div>
+        <div class="lc">What the Flywheel Produces</div>
+        <div class="bl"><div class="blt">Awareness Assets</div><ul><li>Short-form video reels for Instagram and TikTok</li><li>YouTube long-form episodes and Shorts</li><li>LinkedIn thought leadership posts</li><li>Blog articles and SEO content</li></ul></div>
+        <div class="bl" style="margin-top:8px;"><div class="blt">Authority Assets</div><ul><li>Podcast episodes and audio content</li><li>Case studies and client success stories</li><li>Expert guides and frameworks</li><li>Thought leadership articles</li></ul></div>
+        <div class="bl" style="margin-top:8px;"><div class="blt">Lead Generation Assets</div><ul><li>Lead magnets and free guides</li><li>Landing pages and opt-in funnels</li><li>Email nurture sequences</li><li>CRM workflows in GoHighLevel</li></ul></div>
+        <div class="bl" style="margin-top:8px;"><div class="blt">Conversion Assets</div><ul><li>Sales pages and offer pages</li><li>Testimonials and social proof</li><li>Consultation frameworks</li><li>Follow-up email campaigns</li></ul></div>
+      </div>
+    </div>
+
+    <!-- ASSET CREATION MATRIX -->
+    <div class="lc" style="margin-top:24px;">DGM Asset Creation Matrix — Goal → Asset</div>
+    <table class="tbl">
+      <thead><tr><th>Business Goal</th><th>Primary Asset</th><th>Supporting Assets</th><th>Tools</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Build Authority</strong></td><td><span class="abg abg-c" style="font-size:10px;">Podcast</span></td><td>YouTube episode, thought leadership articles, clips</td><td>Premiere · Audition · Autopod</td></tr>
+        <tr><td><strong>Generate Leads</strong></td><td><span class="abg abg-c" style="font-size:10px;">Lead Magnet</span></td><td>Landing page, email sequence, GHL workflow</td><td>Claude · Vercel · GoHighLevel</td></tr>
+        <tr><td><strong>Build Trust</strong></td><td><span class="abg abg-c" style="font-size:10px;">Case Study</span></td><td>Testimonial reel, LinkedIn post, website page</td><td>Claude · Premiere · Photoshop</td></tr>
+        <tr><td><strong>Improve SEO</strong></td><td><span class="abg abg-c" style="font-size:10px;">Blog Articles</span></td><td>FAQ pages, service pages, pillar content</td><td>Claude · Perplexity · Vercel</td></tr>
+        <tr><td><strong>Promote Offer</strong></td><td><span class="abg abg-c" style="font-size:10px;">Landing Page</span></td><td>Email campaign, social ads, retargeting</td><td>Claude · GitHub · Vercel · GHL</td></tr>
+        <tr><td><strong>Nurture Leads</strong></td><td><span class="abg abg-c" style="font-size:10px;">Email Sequence</span></td><td>GHL automation, SMS follow-up, booking workflow</td><td>Claude · GoHighLevel</td></tr>
+        <tr><td><strong>Grow Audience</strong></td><td><span class="abg abg-c" style="font-size:10px;">Reels</span></td><td>Shorts, stories, carousel posts, TikTok</td><td>Premiere · Opus Clip · ChatGPT</td></tr>
+        <tr><td><strong>Network & Partnerships</strong></td><td><span class="abg abg-c" style="font-size:10px;">LinkedIn Content</span></td><td>LinkedIn articles, connection outreach, DMs</td><td>Claude · ChatGPT</td></tr>
+        <tr><td><strong>Convert Traffic</strong></td><td><span class="abg abg-c" style="font-size:10px;">Funnel</span></td><td>Ad creative, opt-in, email sequence, booking</td><td>GHL · Claude · Vercel · ChatGPT</td></tr>
+        <tr><td><strong>Build Brand Identity</strong></td><td><span class="abg abg-c" style="font-size:10px;">Brand Package</span></td><td>Logo system, style guide, website, templates</td><td>Photoshop · After Effects · Claude</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MONTHLY EXECUTION ENGINE -->
+<div class="acc" id="s-monthly-engine">
+  <div class="ach" onclick="ta('s-monthly-engine')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="am"><div class="an">★</div><div class="at">Monthly Execution Plan Generator</div><div class="as">The complete 7-step system that generates DGM's monthly marketing plan from scratch</div></div></div>
+    <div class="ar"><span class="abg abg-g">Core System</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Monthly Planning System</div><div class="st">Monthly Execution Plan Generator</div><div class="ss">This OS does not store monthly plans. It generates them. Run this 7-step system on the first Monday of every month.</div><div class="sdiv"></div>
+    <div class="hl"><strong>Critical distinction:</strong> The DGM Marketing Growth System is the engine. Monthly plans are its output — fresh, specific, and ready for execution every 30 days.</div>
+
+    <!-- 7-STEP WORKFLOW -->
+    <div class="lc">The 7-Step Monthly Planning Workflow</div>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:16px 0;">
+      <div style="background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:14px 10px;text-align:center;border-top:2px solid var(--copper-d);">
+        <div style="font-family:var(--I);font-size:26px;color:var(--copper);margin-bottom:4px;">1</div>
+        <div style="font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:4px;">Research</div>
+        <div style="font-size:10px;color:var(--silver);">Run Perplexity prompts. Collect market intelligence.</div>
+      </div>
+      <div style="background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:14px 10px;text-align:center;border-top:2px solid var(--copper-d);">
+        <div style="font-family:var(--I);font-size:26px;color:var(--copper);margin-bottom:4px;">2</div>
+        <div style="font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:4px;">Strategy</div>
+        <div style="font-size:10px;color:var(--silver);">Run Claude Strategy Generator. Set primary focus.</div>
+      </div>
+      <div style="background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:14px 10px;text-align:center;border-top:2px solid var(--copper-d);">
+        <div style="font-family:var(--I);font-size:26px;color:var(--copper);margin-bottom:4px;">3</div>
+        <div style="font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:4px;">Campaign</div>
+        <div style="font-size:10px;color:var(--silver);">Select campaign type. Define offer and audience.</div>
+      </div>
+      <div style="background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:14px 10px;text-align:center;border-top:2px solid var(--copper-d);">
+        <div style="font-family:var(--I);font-size:26px;color:var(--copper);margin-bottom:4px;">4</div>
+        <div style="font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:4px;">Content</div>
+        <div style="font-size:10px;color:var(--silver);">Generate full 30-day content calendar.</div>
+      </div>
+      <div style="background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:14px 10px;text-align:center;border-top:2px solid var(--copper-d);">
+        <div style="font-family:var(--I);font-size:26px;color:var(--copper);margin-bottom:4px;">5</div>
+        <div style="font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:4px;">Lead Gen</div>
+        <div style="font-size:10px;color:var(--silver);">Build lead magnet, funnel, and partnership plan.</div>
+      </div>
+      <div style="background:var(--dark2);border:1px solid var(--border);border-radius:var(--rs);padding:14px 10px;text-align:center;border-top:2px solid var(--copper-d);">
+        <div style="font-family:var(--I);font-size:26px;color:var(--copper);margin-bottom:4px;">6</div>
+        <div style="font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:4px;">Execution</div>
+        <div style="font-size:10px;color:var(--silver);">Build week-by-week execution sequence with owner.</div>
+      </div>
+      <div style="background:rgba(187,114,90,.1);border:1px solid var(--border-c);border-radius:var(--rs);padding:14px 10px;text-align:center;border-top:2px solid var(--copper-l);">
+        <div style="font-family:var(--I);font-size:26px;color:var(--copper-l);margin-bottom:4px;">7</div>
+        <div style="font-family:var(--D);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--white);margin-bottom:4px;">Build Plan</div>
+        <div style="font-size:10px;color:var(--silver);">Claude generates full HTML monthly plan. Deploy to Vercel.</div>
+      </div>
+    </div>
+
+    <!-- TOOL STACK -->
+    <div class="lc">Tool Stack by Step</div>
+    <div class="cg" style="margin-bottom:16px;">
+      <div class="card"><div class="cl">Step 1 — Research</div><div class="pr" style="margin-top:6px;"><span class="pill ps">Perplexity</span><span class="pill ps">ChatGPT</span></div><div class="csb">Market intel, competitor audit, trend discovery</div></div>
+      <div class="card"><div class="cl">Step 2 — Strategy</div><div class="pr" style="margin-top:6px;"><span class="pill pc">Claude</span></div><div class="csb">Opportunity analysis, priority setting, offer selection</div></div>
+      <div class="card"><div class="cl">Step 3 — Campaign</div><div class="pr" style="margin-top:6px;"><span class="pill pc">Claude</span><span class="pill ps">ChatGPT</span></div><div class="csb">Campaign brief, content angles, CTAs</div></div>
+      <div class="card"><div class="cl">Step 4 — Content</div><div class="pr" style="margin-top:6px;"><span class="pill pc">Claude</span><span class="pill ps">Opus Clip</span><span class="pill ps">Premiere</span></div><div class="csb">30-day calendar, platform strategy, scripts</div></div>
+      <div class="card"><div class="cl">Step 5 — Lead Gen</div><div class="pr" style="margin-top:6px;"><span class="pill pc">Claude</span><span class="pill ps">GHL</span><span class="pill ps">Vercel</span></div><div class="csb">Lead magnets, landing pages, email sequences</div></div>
+      <div class="card"><div class="cl">Step 6-7 — Plan Build</div><div class="pr" style="margin-top:6px;"><span class="pill pc">Claude</span><span class="pill ps">GitHub</span><span class="pill ps">Vercel</span></div><div class="csb">Full HTML plan generated and deployed</div></div>
+    </div>
+
+    <!-- PROMPT SEQUENCE -->
+    <div class="lc">The 7-Prompt Monthly Planning Sequence</div>
+
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude · Prompt 1</span>Monthly Research Consolidation</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+I have just completed monthly market research for Daily Grind Media using Perplexity. Organize and prioritize the findings below into a structured intelligence brief.
+
+RESEARCH INPUT:
+[Paste all Perplexity findings from this month's research sessions]
+
+Organize into:
+1. MARKET OPPORTUNITIES: What can DGM take advantage of this month?
+2. COMPETITIVE INTELLIGENCE: What are competitors doing that we should respond to or differentiate from?
+3. PLATFORM SHIFTS: Any algorithm changes, format trends, or platform opportunities?
+4. AUDIENCE INSIGHTS: What is DGM's audience searching for, struggling with, or asking about?
+5. AI & TOOL OPPORTUNITIES: New tools or workflows to implement this month?
+6. LOCAL OPPORTUNITIES: San Diego-specific opportunities worth pursuing?
+
+For each category, rank by priority: High / Medium / Low.
+End with: TOP 3 ACTIONS from this research that DGM should take this month.</div>
+    </div>
+
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude · Prompt 2</span>Monthly Strategy Generator</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Using the research brief below, generate DGM's monthly strategy priorities.
+
+RESEARCH BRIEF: [Paste Prompt 1 output]
+CURRENT ACTIVE CLIENTS: [list]
+AVAILABLE CAPACITY THIS MONTH: [hours / days / team availability]
+LAST MONTH'S PERFORMANCE: [what worked, what didn't, any new leads or wins]
+
+Generate a Monthly Strategy Output:
+
+PRIMARY CAMPAIGN: [which of the 6 campaign types + why]
+SECONDARY CAMPAIGN: [supporting campaign]
+PRIMARY OFFER: [what we're promoting most this month]
+SECONDARY OFFER: [supporting offer]
+CONTENT FOCUS: [which content pillars get the most resources]
+LEAD GENERATION FOCUS: [which lead gen tactic to prioritize]
+AUTHORITY MOVE: [one move to make this month that builds long-term positioning]
+DEPRIORITIZE: [what we intentionally will NOT chase this month]
+SUCCESS METRICS: [how we know this month worked — specific, measurable]
+
+Format as a clean strategy brief. One page. No fluff.</div>
+    </div>
+
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude · Prompt 3</span>Campaign Creation Engine</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Build the complete campaign brief for DGM's primary campaign this month.
+
+STRATEGY OUTPUT: [Paste Prompt 2 output]
+CAMPAIGN TYPE: [from strategy output]
+PRIMARY OFFER: [from strategy output]
+TARGET AUDIENCE: [be specific — e.g., "fitness trainers in San Diego with 500–5000 Instagram followers"]
+
+Create:
+CAMPAIGN THEME: One headline sentence that unifies all content this month
+CONTENT ANGLES (6): Six different content angles to cover this month, each from a different pillar
+HOOK BANK (8): Eight scroll-stopping opening hooks for reels/posts this campaign
+CTA LADDER: Three CTAs from softest to most direct (awareness → consideration → conversion)
+OFFER POSITIONING: How to talk about the primary offer this month (without sounding salesy)
+PROMOTION CALENDAR: Week 1 = awareness, Week 2 = education, Week 3 = proof, Week 4 = offer
+COLLABORATION OPPORTUNITY: One outreach or partnership move that supports this campaign
+
+This brief should be handed to the content team to execute without further explanation.</div>
+    </div>
+
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude · Prompt 4</span>Monthly Content Calendar Generator</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Generate a complete 30-day content calendar for Daily Grind Media.
+
+CAMPAIGN BRIEF: [Paste Prompt 3 output]
+MONTH: [Month/Year]
+TEAM: Lo · Walter · Jaylen
+CONTENT DAYS: [dates available for shooting]
+POSTING FREQUENCY: Instagram 4-5x/week · LinkedIn 3x/week · Email 1x/week · Blog 1x/month
+
+Calendar structure by week:
+
+WEEK 1: [Week dates]
+- Instagram Reel 1: [title + hook + angle + CTA + assigned to]
+- Instagram Reel 2: [same]
+- Instagram Reel 3: [same]
+- LinkedIn Post 1: [topic + angle + format]
+- LinkedIn Post 2: [same]
+- Email: [subject line + topic + CTA]
+- Story: [series concept]
+
+[Repeat for Weeks 2, 3, 4]
+
+YOUTUBE: [1-2 video uploads planned for this month with titles]
+BLOG: [1 article topic with headline + target keyword]
+
+Assign each piece to: Lo / Walter / Jaylen / AI-assisted
+Note which pieces require a shoot vs. which can be created from existing footage or AI.
+Total: 20–25 pieces of content this month.</div>
+    </div>
+
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude · Prompt 5</span>Monthly Blog & SEO Generator</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Generate DGM's monthly blog and SEO plan.
+
+STRATEGY FOCUS: [Paste Prompt 2 output — content focus section]
+PRIMARY MARKET TARGET: [Tier 1 / Tier 2 — and specific niche this month]
+
+Create:
+1. PRIMARY BLOG ARTICLE:
+   - Title (SEO-optimized, under 65 characters)
+   - Target keyword + search intent
+   - Outline (H2 sections + brief description of each)
+   - Meta description (150–160 characters)
+   - Internal linking opportunities (other pages on DGM site)
+   - CTA at end
+
+2. SECONDARY BLOG OPPORTUNITY (for next month):
+   - Title + keyword (queue for future production)
+
+3. CASE STUDY OPPORTUNITY:
+   - Which client result from this month or recent past should become a case study?
+   - Case study headline + angle
+
+4. THOUGHT LEADERSHIP ARTICLE:
+   - A bold opinion or framework piece DGM could publish this month
+   - Title + 3-sentence pitch for why this positions DGM well
+
+5. LOCAL SEO OPPORTUNITY:
+   - One San Diego-specific keyword or topic to target this month</div>
+    </div>
+
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude · Prompt 6</span>Monthly Email Marketing Generator</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Generate DGM's monthly email marketing plan and write all email copy.
+
+CAMPAIGN BRIEF: [Paste Prompt 3 output]
+EMAIL LIST DESCRIPTION: [who is on DGM's list — prospects, past clients, leads]
+
+Create:
+WEEKLY EMAIL PLAN (4 emails):
+
+Email 1 — Week 1 (Awareness):
+Subject: [under 50 chars, curiosity-driven]
+Preview text: [under 90 chars]
+Body: [200–250 words — hook → teaching → soft CTA]
+
+Email 2 — Week 2 (Education):
+Subject: [teaching angle]
+Preview text: [supporting]
+Body: [200–250 words — insight → how-to → medium CTA]
+
+Email 3 — Week 3 (Proof):
+Subject: [story/result angle]
+Preview text: [social proof signal]
+Body: [200–250 words — client story → lesson → medium CTA]
+
+Email 4 — Week 4 (Offer):
+Subject: [direct offer awareness]
+Preview text: [urgency or benefit]
+Body: [200–250 words — problem → solution → direct CTA]
+
+DGM voice throughout: premium, direct, educational. Never desperate. Each email delivers value standalone — the offer is a natural next step, not a pitch.</div>
+    </div>
+
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude · Prompt 7</span>Monthly Lead Generation Generator</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Generate DGM's monthly lead generation plan.
+
+STRATEGY OUTPUT: [Paste Prompt 2 output — lead generation focus section]
+PRIMARY OFFER: [what we're promoting this month]
+TARGET AUDIENCE: [specific description]
+
+Create:
+
+1. LEAD MAGNET PLAN:
+   - Recommended lead magnet for this month (title + format + why it converts)
+   - Landing page headline and sub-headline
+   - 3 bullet points of what they'll get
+   - CTA button text
+   - Thank you page CTA (soft offer after opt-in)
+
+2. OUTREACH PLAN (10 contacts):
+   - Who to reach out to this month (type of prospect + where to find them)
+   - Outreach message template (DM/email, under 100 words, value-first)
+   - Follow-up sequence (2 touches)
+
+3. FUNNEL PLAN:
+   - Lead magnet → opt-in → email sequence → booking call (map the path)
+   - GHL setup checklist for this funnel
+
+4. REFERRAL ASK:
+   - Which active client to ask for a referral this month
+   - Exact wording of the referral request (natural, not awkward)
+
+5. PARTNERSHIP OPPORTUNITY:
+   - One complementary San Diego business to approach this month
+   - Collaboration concept + outreach message</div>
+    </div>
+
+    <!-- BUILD COMPLETE PLAN -->
+    <div class="lc" style="margin-top:28px;color:#5ecb72;border-color:rgba(94,203,114,.3);">Step 7 — Build Complete Monthly Marketing Plan</div>
+    <div style="background:rgba(94,203,114,.05);border:1px solid rgba(94,203,114,.2);border-radius:var(--rs);padding:14px 16px;margin-bottom:12px;font-size:12px;color:rgba(255,255,255,.75);">This is the final prompt in the sequence. It takes all previous outputs and instructs Claude to generate a complete, deployable monthly marketing plan as a standalone premium HTML document.</div>
+    <div class="pb" style="border-color:rgba(94,203,114,.3);">
+      <div class="pbl" style="color:#5ecb72;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span class="tool-tag tt-c">Claude · Final Prompt</span>Build Complete Monthly Marketing Plan</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+You are DGM's senior marketing strategist. Using all monthly planning outputs below, build a complete Monthly Marketing Plan for Daily Grind Media and output it as a premium standalone HTML document.
+
+INPUTS — PASTE ALL PREVIOUS PROMPT OUTPUTS:
+Research Brief (Prompt 1): [paste]
+Strategy Output (Prompt 2): [paste]
+Campaign Brief (Prompt 3): [paste]
+Content Calendar (Prompt 4): [paste]
+Blog & SEO Plan (Prompt 5): [paste]
+Email Plan (Prompt 6): [paste]
+Lead Generation Plan (Prompt 7): [paste]
+
+MONTH: [Month/Year]
+
+Build the following sections in the HTML document:
+1. EXECUTIVE SUMMARY (5–7 bullet points: this month in one view)
+2. PRIMARY CAMPAIGN (theme, audience, angles, CTAs)
+3. SECONDARY CAMPAIGN (brief)
+4. OFFER FOCUS (what we're promoting + how)
+5. CONTENT CALENDAR (full 30-day grid with all content pieces)
+6. PLATFORM STRATEGY (key moves per platform this month)
+7. BLOG & SEO PLAN (article + case study + SEO targets)
+8. EMAIL PLAN (4 emails + subject lines)
+9. LEAD GENERATION PLAN (lead magnet + outreach + funnel + referral)
+10. PARTNERSHIP PLAN (collaboration target + approach)
+11. MONTHLY PRIORITIES (top 5 things that must happen this month)
+12. WEEK-BY-WEEK EXECUTION (4 weekly sprint cards)
+
+HTML DESIGN REQUIREMENTS:
+- Standalone single HTML file, no external dependencies except Google Fonts
+- Background: #111111 (charcoal black)
+- Typography: White, League Spartan headers, Inter body
+- Accent color: #BB725A (DGM Copper/Bronze)
+- Premium executive dashboard aesthetic
+- Cards, sections, subtle copper accents, clean spacing
+- Mobile responsive
+- Include a print-to-PDF button
+- Header: "DGM Monthly Marketing Plan — [Month/Year]"
+- Footer: "Daily Grind Media · Confidential · Internal Use Only"
+
+DEPLOY INSTRUCTIONS: This HTML file should be deployable directly to Vercel with no build step. Name it: dgm-plan-[month]-[year].html
+
+Output ONLY the complete HTML — no explanation, no preamble, no markdown fences.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- S03: CONTENT PILLARS -->
+<div class="acc" id="s-pillars">
+  <div class="ach" onclick="ta('s-pillars')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div><div class="am"><div class="an">03</div><div class="at">Content Pillars</div><div class="as">8 content frameworks that organize everything DGM publishes</div></div></div>
+    <div class="ar"><span class="abg abg-c">Content</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 03</div><div class="st">Content Pillars</div><div class="ss">Every piece of DGM content maps to one of these 8 pillars. This makes planning fast, distribution intentional, and authority-building systematic.</div><div class="sdiv"></div>
+    <div class="plat-grid">
+      <div class="plat-card"><div class="plat-name">Client Wins & Case Studies</div><div class="plat-role">Objective: Prove results. Build trust through evidence.</div><ul class="plat-list"><li>Client transformation stories with before/after</li><li>Specific results: revenue, growth, visibility</li><li>Video: 60-90 sec talking head reel</li><li>Carousel: problem → process → result</li><li>Blog: full case study with client context</li><li>CTA: "Ready for results like these? Let's talk."</li></ul></div>
+      <div class="plat-card"><div class="plat-name">Marketing Education</div><div class="plat-role">Objective: Position DGM as the authority on content marketing.</div><ul class="plat-list"><li>How-to content: "How to turn one podcast into 15 assets"</li><li>Frameworks: DGM content multiplication system</li><li>Carousel: step-by-step visual frameworks</li><li>Blog: long-form educational articles</li><li>CTA: "Download our free guide" or "Book a content audit"</li></ul></div>
+      <div class="plat-card"><div class="plat-name">Behind The Scenes</div><div class="plat-role">Objective: Build trust and humanize the DGM brand.</div><ul class="plat-list"><li>Shoot days, studio setup, production process</li><li>Client sessions behind the camera</li><li>Team workflow and gear content</li><li>Short-form video: quick BTS clips</li><li>Stories: real-time day-of-shoot content</li></ul></div>
+      <div class="plat-card"><div class="plat-name">DGM Build In Public</div><div class="plat-role">Objective: Document the DGM growth journey in real time.</div><ul class="plat-list"><li>Monthly growth updates and lessons</li><li>What we're building, testing, and learning</li><li>Transparent content about agency operations</li><li>LinkedIn: thought leadership posts</li><li>Reels: "What we learned this month"</li></ul></div>
+      <div class="plat-card"><div class="plat-name">Authority & Opinion</div><div class="plat-role">Objective: Take a position. Be the contrarian voice in marketing.</div><ul class="plat-list"><li>Hot takes on content marketing and agency industry</li><li>What's wrong with how most businesses market</li><li>Contrarian reels that spark debate</li><li>LinkedIn articles with strong positions</li><li>CTA: "Agree or disagree? Comment below."</li></ul></div>
+      <div class="plat-card"><div class="plat-name">Offer Awareness</div><div class="plat-role">Objective: Promote DGM services without being salesy.</div><ul class="plat-list"><li>What the Podcast Authority System delivers</li><li>Service features explained as benefits</li><li>"What it looks like to work with DGM"</li><li>Offer reels with clear, direct CTA</li><li>CTA: "DM us PODCAST" or "Book a discovery call"</li></ul></div>
+      <div class="plat-card"><div class="plat-name">Local Authority</div><div class="plat-role">Objective: Own the San Diego premium content market.</div><ul class="plat-list"><li>San Diego business spotlights</li><li>Local event coverage and community presence</li><li>"Best [service] in San Diego" content</li><li>Collaboration content with SD businesses</li><li>Google/SEO: Local authority articles</li></ul></div>
+      <div class="plat-card"><div class="plat-name">Emerging Markets</div><div class="plat-role">Objective: Signal expansion into new markets before entering them.</div><ul class="plat-list"><li>Content targeting real estate, professional services</li><li>"How a [lawyer/realtor/doctor] should market"</li><li>Educational content for future ideal clients</li><li>LinkedIn: B2B targeted content</li><li>Attracts inbound from new markets before outreach</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- S04: RESEARCH ENGINE -->
+<div class="acc" id="s-research">
+  <div class="ach" onclick="ta('s-research')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="am"><div class="an">04</div><div class="at">Monthly Research Engine</div><div class="as">What to research every month and the Perplexity prompts to do it efficiently</div></div></div>
+    <div class="ar"><span class="abg abg-c">Monthly</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 04</div><div class="st">Monthly Research Engine</div><div class="ss">Run this research process at the start of every month before setting strategy. Good research makes every other decision easier.</div><div class="sdiv"></div>
+    <div class="lc">6 Research Categories — Run Monthly</div>
+    <div class="cg">
+      <div class="card"><div class="cl">Industry Trends</div><p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.7);">What's changing in content marketing, video production, and agency services?</p></div>
+      <div class="card"><div class="cl">Marketing Trends</div><p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.7);">What platforms, formats, and strategies are gaining traction?</p></div>
+      <div class="card"><div class="cl">Competitor Activity</div><p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.7);">What are other San Diego content agencies doing? What's working?</p></div>
+      <div class="card"><div class="cl">Content Opportunities</div><p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.7);">What topics is our audience searching for that we haven't covered?</p></div>
+      <div class="card"><div class="cl">Local Opportunities</div><p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.7);">What's happening in San Diego that creates content or outreach opportunities?</p></div>
+      <div class="card"><div class="cl">AI Opportunities</div><p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.7);">What new AI tools or workflows can improve DGM's production or services?</p></div>
+    </div>
+    <div class="lc">Perplexity Research Prompts</div>
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="tool-tag tt-p">Perplexity</span>Competitor Audit — San Diego Content Agencies</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">Research the competitive landscape for premium content marketing agencies in San Diego, California.
+
+Find:
+1. Top 5-8 content marketing / video production agencies in San Diego
+2. What services they offer and how they position themselves
+3. What their pricing signals and client types appear to be
+4. What content they're publishing and what performs best
+5. What they do NOT offer that Daily Grind Media can own
+6. Where the biggest positioning gap exists that DGM can fill
+
+Use current data. Cite sources where possible. Focus on premium and mid-to-high-end agencies only — not freelancers.</div>
+    </div>
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="tool-tag tt-p">Perplexity</span>Monthly Marketing & Content Trends</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">What are the most important marketing, content, and social media trends happening right now (current month/year)?
+
+Research:
+1. What content formats are performing best on Instagram, LinkedIn, and YouTube right now?
+2. What are the biggest changes to platform algorithms in the last 30 days?
+3. What AI marketing tools are gaining traction?
+4. What are brands with 10k-100k followers doing differently that's working?
+5. What marketing strategies are underperforming right now despite being widely used?
+
+Focus on B2B, fitness/wellness, and local business markets — the primary markets for Daily Grind Media in San Diego.</div>
+    </div>
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="tool-tag tt-p">Perplexity</span>Local San Diego Market Opportunities</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">Research current business growth and marketing opportunities in San Diego, California.
+
+Find:
+1. What industries are growing fastest in San Diego right now?
+2. Are there any major events, openings, or developments relevant to fitness, real estate, or professional services?
+3. What types of local businesses in San Diego are actively spending on marketing and brand development?
+4. What local publications, podcasts, or platforms could Daily Grind Media collaborate with or be featured in?
+5. What San Diego businesses have recently scaled or launched that could benefit from a content and authority system?
+
+Use current data. Focus on opportunities for a premium content and marketing agency to find new clients or collaborators.</div>
+    </div>
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="tool-tag tt-p">Perplexity</span>Content Opportunity Discovery</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">I run Daily Grind Media, a premium content and marketing agency in San Diego. Our primary markets are fitness professionals, entrepreneurs, and local service businesses.
+
+Research:
+1. What questions are fitness professionals and personal trainers asking about marketing right now?
+2. What content topics in the content marketing / agency space have low competition but high search volume?
+3. What are entrepreneurs with personal brands most confused about when it comes to content strategy?
+4. What podcast topics in the marketing and business space are underserved?
+5. What lead magnets (guides, checklists, frameworks) are missing in the content marketing for fitness professionals space?
+
+Give me specific topic ideas, not general categories.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S05: STRATEGY ENGINE -->
+<div class="acc" id="s-strategy">
+  <div class="ach" onclick="ta('s-strategy')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div class="am"><div class="an">05</div><div class="at">Monthly Strategy Engine</div><div class="as">Research → Strategy → Campaign → Content Calendar → Production</div></div></div>
+    <div class="ar"><span class="abg abg-c">Monthly</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 05</div><div class="st">Monthly Strategy Engine</div><div class="ss">The workflow that turns monthly research into a concrete execution plan every time.</div><div class="sdiv"></div>
+    <div class="rm">
+      <div class="rms"><div class="rmd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="rmc"><div class="rmst">Step 1 — Research (Week 1)</div><div class="rmss">Run Perplexity prompts from Section 04. Collect competitor intel, trends, and opportunities. 30–60 minutes.</div></div></div>
+      <div class="rms"><div class="rmd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div class="rmc"><div class="rmst">Step 2 — Strategy (Week 1)</div><div class="rmss">Run Claude Monthly Strategy Prompt below. Identify this month's primary focus, secondary focus, and what to deprioritize.</div></div></div>
+      <div class="rms"><div class="rmd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="rmc"><div class="rmst">Step 3 — Campaign (Week 1)</div><div class="rmss">Select the month's primary campaign from Section 06. Define the offer to promote, the audience to reach, and the CTA.</div></div></div>
+      <div class="rms"><div class="rmd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/></svg></div><div class="rmc"><div class="rmst">Step 4 — Content Calendar (Week 1)</div><div class="rmss">Run Claude Content Calendar Prompt. Map content to pillars. Assign team. Set publish dates.</div></div></div>
+      <div class="rms"><div class="rmd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div><div class="rmc"><div class="rmst">Step 5 — Production (Weeks 2–4)</div><div class="rmss">Execute the content calendar. Content days, editing, publishing, distribution. Review performance at end of month.</div></div></div>
+    </div>
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>Monthly Marketing Strategy Prompt</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+You are the marketing strategist for Daily Grind Media. Using the research findings below, create our monthly marketing strategy.
+
+RESEARCH INPUT:
+[Paste your Perplexity research findings here]
+
+CURRENT SITUATION:
+- Active clients: [list]
+- Services we are promoting: [list]
+- Last month's best-performing content: [describe]
+- Current goals: [describe]
+
+Build a monthly strategy that includes:
+
+1. PRIMARY FOCUS THIS MONTH (one thing above all others)
+2. SECONDARY FOCUS (supports the primary)
+3. WHAT TO DEPRIORITIZE (so we do not spread thin)
+4. KEY OPPORTUNITIES identified from research
+5. OFFER TO PROMOTE this month and why
+6. CONTENT DIRECTION: which of the 8 pillars get the most content this month
+7. LEAD GENERATION TACTIC to execute this month
+8. AUTHORITY MOVE to make this month (partnership, feature, article, etc.)
+9. SUCCESS METRICS: how we know this month worked
+
+Keep it focused. One primary campaign. One primary offer. Clarity over complexity.</div>
+    </div>
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>Monthly Content Calendar</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Create a 4-week content calendar for Daily Grind Media based on the monthly strategy below.
+
+MONTHLY STRATEGY SUMMARY: [paste from previous prompt output]
+PRIMARY OFFER TO PROMOTE: [offer name]
+PRIMARY PLATFORM: [Instagram / LinkedIn / Both]
+
+Calendar format for each week:
+- 3 Instagram Reels / short-form videos (topics + angles)
+- 2 LinkedIn posts (topics + angles)
+- 1 Blog article (topic + target keyword)
+- 1 Email to list (topic + CTA)
+- 1 Story series (topic)
+
+For each piece:
+- Content pillar it belongs to
+- Hook / opening line
+- CTA
+- Assigned to: Lo / Walter / Jaylen / AI
+
+Keep the promotion-to-education ratio at 20/80 — 20% promotion, 80% value and authority content.</div>
+    </div>
+  </div>
+</div>
+<!-- S06: CAMPAIGN ENGINE -->
+<div class="acc" id="s-campaign">
+  <div class="ach" onclick="ta('s-campaign')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="am"><div class="an">06</div><div class="at">Monthly Campaign Engine</div><div class="as">6 campaign frameworks — pick one per month and execute it fully</div></div></div>
+    <div class="ar"><span class="abg abg-c">Monthly</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 06</div><div class="st">Monthly Campaign Engine</div><div class="ss">One primary campaign per month. Each has a defined objective, audience, content strategy, and CTA. Pick the one that matches this month's primary focus.</div><div class="sdiv"></div>
+    <div class="offer-grid">
+      <div class="offer-card"><div class="oc-tier">Campaign A</div><div class="oc-name">Trainer Authority Campaign</div><div class="oc-desc">Objective: Attract fitness professionals who want to build a content and acquisition system. Content: Client wins, podcast clips, trainer transformation content. CTA: Book a Podcast Discovery Call.</div></div>
+      <div class="offer-card"><div class="oc-tier">Campaign B</div><div class="oc-name">Podcast Authority Campaign</div><div class="oc-desc">Objective: Promote the Podcast Authority System to new prospects. Content: What one session becomes, client results, the IP capture concept. CTA: Download the Podcast Authority Guide.</div></div>
+      <div class="offer-card"><div class="oc-tier">Campaign C</div><div class="oc-name">Website & Funnel Campaign</div><div class="oc-desc">Objective: Attract clients who need a complete online presence built. Content: Before/after examples, website authority content, "your website is your best employee" messaging. CTA: Request a site review.</div></div>
+      <div class="offer-card"><div class="oc-tier">Campaign D</div><div class="oc-name">Client Success Campaign</div><div class="oc-desc">Objective: Use existing client results to attract new clients. Content: Case studies, testimonials, result-focused reels. CTA: "What could we do for your business?" → discovery call.</div></div>
+      <div class="offer-card"><div class="oc-tier">Campaign E</div><div class="oc-name">Branding Campaign</div><div class="oc-desc">Objective: Attract businesses that need premium brand identity work. Content: Brand identity reveals, before/after logos, "your brand is your first impression" content. CTA: Request a brand audit.</div></div>
+      <div class="offer-card"><div class="oc-tier">Campaign F</div><div class="oc-name">Build In Public Campaign</div><div class="oc-desc">Objective: Grow DGM's own brand by documenting the journey. Content: Monthly growth updates, what we're building, lessons from client work. CTA: Follow for weekly marketing insights.</div></div>
+    </div>
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>Campaign Planning Prompt</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Build a complete monthly campaign plan for Daily Grind Media.
+
+CAMPAIGN: [Campaign name from the 6 options above]
+MONTH: [Month/Year]
+PRIMARY OFFER: [The service or lead magnet we are promoting]
+TARGET AUDIENCE: [Specific audience description]
+
+Create:
+1. CAMPAIGN HEADLINE: A 1-sentence campaign theme
+2. CAMPAIGN GOAL: What success looks like at end of month (specific, measurable)
+3. CONTENT PLAN: 12 pieces of content mapped to this campaign (title + format + platform)
+4. HOOK BANK: 5 different opening hooks for reels/posts in this campaign
+5. CTA OPTIONS: 3 different CTAs from soft to direct
+6. LEAD MAGNET: What free resource supports this campaign (if any)
+7. OUTREACH COMPONENT: Who to reach out to directly this month as part of this campaign
+8. COLLABORATION OPPORTUNITY: One local partnership or co-marketing idea
+9. MEASUREMENT: How we track if this campaign is working week by week</div>
+    </div>
+  </div>
+</div>
+
+<!-- S07: CONTENT DAY -->
+<div class="acc" id="s-contentday">
+  <div class="ach" onclick="ta('s-contentday')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="am"><div class="an">07</div><div class="at">Content Day System</div><div class="as">How one content day becomes reels, posts, blogs, emails, and ads</div></div></div>
+    <div class="ar"><span class="abg abg-c">Execution</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 07</div><div class="st">Content Day System</div><div class="ss">One structured content day produces everything DGM needs for 2–4 weeks of distribution.</div><div class="sdiv"></div>
+    <div class="vfl">
+      <div class="vfn in"><div class="vfnl">Input</div><div class="vfnv"><span class="vfnc">1</span>Content Day (3–6 Hours)</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Primary</div><div class="vfnv"><span class="vfnc">3–5</span>Talking Head Video Segments</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Short-Form</div><div class="vfnv"><span class="vfnc">5–10</span>Instagram / TikTok Reels</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Professional</div><div class="vfnv"><span class="vfnc">3–5</span>LinkedIn Posts from Video Scripts</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Visual</div><div class="vfnv"><span class="vfnc">2–3</span>Educational Carousels</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Long-Form</div><div class="vfnv"><span class="vfnc">1–2</span>Blog Articles (from video scripts)</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Email</div><div class="vfnv"><span class="vfnc">2–3</span>Email Newsletter Issues</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Paid</div><div class="vfnv"><span class="vfnc">2–4</span>Ad Creatives from Best Clips</div></div>
+    </div>
+    <div class="cg2" style="margin-top:20px;">
+      <div class="clbox">
+        <div class="clt">Shoot Checklist — Before</div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Monthly strategy and content topics confirmed</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">All scripts and talking points prepared (Claude)</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Camera batteries charged, cards formatted</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Lighting setup tested and confirmed</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Audio levels checked (DJI Mic 2 + Scarlett)</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Background and set dressed and clean</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Outfit on-brand (no stripes or white-on-white)</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Shot list printed or open on phone</div></div>
+      </div>
+      <div class="clbox">
+        <div class="clt">Repurposing Checklist — After</div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">All footage uploaded to Dropbox same day</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Walter briefed on edit priorities and order</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Reels edited, captioned, exported (5+ clips)</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Scripts transcribed and sent to Claude for copy</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">LinkedIn posts written from video scripts</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Blog article drafted from main video</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Email written and scheduled for that week</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Content scheduled in publishing tool</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S08: PLATFORMS -->
+<div class="acc" id="s-platforms">
+  <div class="ach" onclick="ta('s-platforms')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.4 4.6 3.9 7 4-.8-3.7 1-6.9 4-8.6C14.7 2.5 18.6 2 22 4z"/></svg></div><div class="am"><div class="an">08</div><div class="at">Platform Playbooks</div><div class="as">Purpose, strategy, and posting cadence for Instagram, LinkedIn, YouTube, Facebook, Email, Website</div></div></div>
+    <div class="ar"><span class="abg abg-c">Distribution</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 08</div><div class="st">Platform Playbooks</div><div class="ss">Each platform has a distinct role in the DGM content ecosystem. Never post the same thing everywhere without platform-specific adaptation.</div><div class="sdiv"></div>
+    <div class="plat-grid">
+      <div class="plat-card"><div class="plat-name">Instagram</div><div class="plat-role">Role: Primary visual authority platform. Attracts and converts fitness, local, and personal brand clients.</div><ul class="plat-list"><li>Reels: 3–5 per week (short-form authority content)</li><li>Stories: 5–7 per week (BTS, polls, daily presence)</li><li>Carousels: 1–2 per week (educational frameworks)</li><li>Captions: Value-first, conversational, direct CTA</li><li>Primary CTA: "DM us [KEYWORD]" or "Link in bio"</li></ul></div>
+      <div class="plat-card"><div class="plat-name">LinkedIn</div><div class="plat-role">Role: B2B authority and professional client acquisition. Targets entrepreneurs, business owners, professionals.</div><ul class="plat-list"><li>Text posts: 3–4 per week (thought leadership)</li><li>Video: 1 per week (repurposed from Instagram)</li><li>Articles: 1 per month (long-form authority)</li><li>Tone: Professional but not corporate. Direct and insightful.</li><li>Primary CTA: "Comment below" or "Connect with us"</li></ul></div>
+      <div class="plat-card"><div class="plat-name">YouTube</div><div class="plat-role">Role: Long-form authority platform and SEO asset. Every video lives forever and ranks in search.</div><ul class="plat-list"><li>Full episodes: 1–2 per month (podcast episodes or educational content)</li><li>Shorts: 5–10 per month (from reels)</li><li>Community posts: 3–5 per month (engagement between uploads)</li><li>Optimize: Titles, thumbnails, descriptions, chapters</li><li>Primary CTA: Subscribe + lead magnet link in description</li></ul></div>
+      <div class="plat-card"><div class="plat-name">Facebook</div><div class="plat-role">Role: Secondary distribution and retargeting. Supports paid campaigns and local community presence.</div><ul class="plat-list"><li>Cross-post Reels from Instagram (2–3 per week)</li><li>Facebook Groups: Participate in local SD business groups</li><li>Video content performs best — prioritize repurposed reels</li><li>Paid ads: Boosted posts from best organic content</li><li>Primary CTA: Same as Instagram content being cross-posted</li></ul></div>
+      <div class="plat-card"><div class="plat-name">Email</div><div class="plat-role">Role: Highest-converting channel. Owned audience. The only platform we fully control.</div><ul class="plat-list"><li>Weekly newsletter: 1 per week (200–350 words)</li><li>Content: Best reel topic → expanded in email format</li><li>Structure: Hook → value → CTA (consistent)</li><li>Never miss a week — consistency compounds open rates</li><li>Primary CTA: Rotate between booking call, downloading resource, replying</li></ul></div>
+      <div class="plat-card"><div class="plat-name">Website</div><div class="plat-role">Role: Authority hub. Where all platforms send traffic. New work, case studies, and content published monthly.</div><ul class="plat-list"><li>Monthly: Add 1 new blog article (SEO-targeted)</li><li>Monthly: Update portfolio with new client work</li><li>Monthly: Add 1 new case study or testimonial</li><li>Quarterly: Review and update service pages</li><li>Primary goal: Convert curious visitors into discovery calls</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- S09: CASE STUDY REPURPOSING -->
+<div class="acc" id="s-casestudy">
+  <div class="ach" onclick="ta('s-casestudy')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="am"><div class="an">09</div><div class="at">Case Study Repurposing System</div><div class="as">One client win becomes a blog, carousel, LinkedIn post, email, reel, and website content</div></div></div>
+    <div class="ar"><span class="abg abg-c">Repurposing</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 09</div><div class="st">Case Study Repurposing System</div><div class="ss">Every client result is a marketing asset waiting to be produced. One win becomes seven pieces of content.</div><div class="sdiv"></div>
+    <div class="vfl">
+      <div class="vfn in"><div class="vfnl">Source</div><div class="vfnv">Client Win / Project Result</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Long-Form</div><div class="vfnv">Full Case Study (800–1200 words)</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">SEO</div><div class="vfnv">Blog Article (condensed, keyword-targeted)</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Visual</div><div class="vfnv">Instagram Carousel (problem → process → result)</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Professional</div><div class="vfnv">LinkedIn Thought Leadership Post</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Email</div><div class="vfnv">Story Email to List (client journey narrative)</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn"><div class="vfnl">Video</div><div class="vfnv">Talking Head Reel (hook from result + story)</div></div>
+      <div class="vfa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>
+      <div class="vfn" style="border-color:var(--border-c);background:rgba(187,114,90,.08);"><div class="vfnl">Evergreen</div><div class="vfnv">Website Portfolio Page + Testimonial</div></div>
+    </div>
+    <div class="lc">DGM Client Examples</div>
+    <div class="cg">
+      <div class="card"><div class="cl">SD Auto Style</div><p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.7);">Automotive content retainer. Monthly reels, YouTube, social. Case study angle: "How SD Auto Style built a content presence that drives floor traffic."</p></div>
+      <div class="card"><div class="cl">Self Made Del Mar</div><p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.7);">Podcast + brand. Case study angle: "How Self Made Del Mar used a podcast to build community authority and grow their gym brand."</p></div>
+      <div class="card"><div class="cl">Cody Jensen</div><p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.7);">Lead gen + podcast + fitness content. Case study angle: "How Cody Jensen turned a podcast into a lead generation system."</p></div>
+      <div class="card"><div class="cl">Hoops24Seven</div><p style="margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.7);">Brand campaign + social content. Case study angle: "How Hoops24Seven launched a premium brand campaign in 30 days."</p></div>
+    </div>
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>Case Study Creation Prompt</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Write a complete case study for Daily Grind Media using the client information below.
+
+CLIENT: [Client name and description]
+INDUSTRY: [Their industry]
+WHAT DGM DID: [Services delivered]
+TIMELINE: [How long the project took]
+RESULTS: [Specific, measurable outcomes — views, leads, bookings, revenue, growth]
+
+Case study structure:
+1. HEADLINE: "[Client] achieved [specific result] with Daily Grind Media" — under 15 words
+2. CLIENT SNAPSHOT: 2–3 sentences on who they are and what they wanted
+3. THE CHALLENGE: What problem they had before working with DGM (be specific)
+4. THE DGM APPROACH: What we did, step by step
+5. THE RESULTS: Specific numbers and outcomes
+6. WHAT MADE IT WORK: 2–3 key insights from this project
+7. QUOTE: Write a realistic client testimonial quote they could approve
+8. CTA: "Ready for similar results? → [link]"
+
+Tone: Premium, confident, result-focused. No hype. Let the results speak.</div>
+    </div>
+  </div>
+</div>
+<!-- S10: CONTENT MULTIPLICATION -->
+<!-- S10: CONTENT MULTIPLICATION (EXPANDED) -->
+<div class="acc" id="s-multiply">
+  <div class="ach" onclick="ta('s-multiply')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="am"><div class="an">10</div><div class="at">Content Multiplication Engine</div><div class="as">Every source DGM produces becomes dozens of assets. The most important workflow in the OS.</div></div></div>
+    <div class="ar"><span class="abg abg-g">Core System</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 10 — Core System</div><div class="st">Content Multiplication Engine</div><div class="ss">Create once, distribute everywhere. One podcast session or content day produces more than most businesses create in an entire quarter.</div><div class="sdiv"></div>
+    <div class="hl"><strong>The fundamental rule:</strong> No piece of content gets created without a multiplication plan. Every source has a documented repurposing path before production begins.</div>
+
+    <!-- TOOLS -->
+    <div class="lc">Tool Stack — Content Multiplication</div>
+    <div class="cg" style="margin-bottom:20px;">
+      <div class="card"><div class="cl">AI Processing</div><div class="pr" style="margin-top:6px;"><span class="pill pc">Claude</span><span class="pill ps">ChatGPT</span></div><div class="csb">Transcript analysis, copy generation, repurposing</div></div>
+      <div class="card"><div class="cl">Clip Extraction</div><div class="pr" style="margin-top:6px;"><span class="pill pc">Opus Clip</span><span class="pill ps">Premiere</span></div><div class="csb">AI-generated short clips, manual reel editing</div></div>
+      <div class="card"><div class="cl">Distribution</div><div class="pr" style="margin-top:6px;"><span class="pill ps">Later</span><span class="pill ps">GHL</span></div><div class="csb">Scheduling, email distribution, CRM automation</div></div>
+      <div class="card"><div class="cl">Web Publishing</div><div class="pr" style="margin-top:6px;"><span class="pill ps">GitHub</span><span class="pill ps">Vercel</span></div><div class="csb">Blog articles, landing pages, authority pages</div></div>
+    </div>
+
+    <!-- PODCAST MULTIPLICATION -->
+    <div class="lc">From One Podcast Episode — 18 Asset Types</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;">
+      <div>
+        <div class="bl"><div class="blt">Video & Audio</div><ul>
+          <li>Full edited video episode (YouTube / website)</li>
+          <li>Spotify episode (audio-only mastered)</li>
+          <li>Apple Podcast episode (same audio)</li>
+          <li>10–30 Opus Clip AI-generated short clips</li>
+          <li>5 premium talking head reels (manual edit)</li>
+        </ul></div>
+        <div class="bl" style="margin-top:8px;"><div class="blt">Written Content</div><ul>
+          <li>5–10 blog articles (from transcript sections)</li>
+          <li>5 LinkedIn thought leadership posts</li>
+          <li>10–15 Instagram / social captions</li>
+          <li>Newsletter content (weekly email for 4 weeks)</li>
+          <li>Website article (SEO-optimized, long-form)</li>
+          <li>FAQ content (from questions covered in episode)</li>
+        </ul></div>
+      </div>
+      <div>
+        <div class="bl"><div class="blt">Lead Generation Assets</div><ul>
+          <li>Lead magnet (checklist, guide, or framework)</li>
+          <li>Ebook (multi-episode compilation)</li>
+          <li>Landing page copy (from offer segment)</li>
+          <li>Carousel posts — educational swipe series</li>
+          <li>Quote graphics — key soundbites designed</li>
+        </ul></div>
+        <div class="bl" style="margin-top:8px;"><div class="blt">Advanced Authority Assets</div><ul>
+          <li>Ad creatives (from best clips and hooks)</li>
+          <li>Webinar outline (from episode structure)</li>
+          <li>Speaking topic (from contrarian moments)</li>
+          <li>Authority guide (expanded from episode theme)</li>
+          <li>AI Knowledge Base addition (Claude Projects)</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <!-- OTHER SOURCES -->
+    <div class="lc" style="margin-top:20px;">Other Content Sources — What They Become</div>
+    <table class="tbl">
+      <thead><tr><th>Source</th><th>What It Becomes</th><th>Tool</th><th>Volume</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Discovery Call</strong></td><td>FAQ content, objection reels, "What clients ask us" series, email talking points</td><td>Claude + Premiere</td><td>3–5 assets</td></tr>
+        <tr><td><strong>Client Call / Strategy Session</strong></td><td>Behind-the-scenes content, framework reels, insight posts, case study material</td><td>Claude + ChatGPT</td><td>4–6 assets</td></tr>
+        <tr><td><strong>Research Report (Perplexity)</strong></td><td>Industry insight reels, trend articles, LinkedIn posts, newsletter content</td><td>Claude</td><td>3–5 assets</td></tr>
+        <tr><td><strong>Interview / Collaboration</strong></td><td>Full video, clips, quotes, co-authored article, partner social posts</td><td>Premiere + Opus Clip</td><td>8–12 assets</td></tr>
+        <tr><td><strong>Case Study</strong></td><td>Case study article, result reel, LinkedIn story post, email, website page, carousel</td><td>Claude + Premiere</td><td>6–8 assets</td></tr>
+        <tr><td><strong>Content Day (DGM Own Brand)</strong></td><td>5 reels, 4 LinkedIn posts, 2 blog outlines, 4 email topics, 1 lead magnet idea</td><td>All tools</td><td>15–20 assets</td></tr>
+      </tbody>
+    </table>
+
+    <div class="pb" style="margin-top:16px;">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>Content Multiplication Master Prompt</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+I am going to give you a piece of source content. Your job is to multiply it into as many assets as possible for Daily Grind Media's marketing.
+
+SOURCE CONTENT TYPE: [podcast transcript / video script / case study / research notes / client call notes]
+SOURCE CONTENT: [Paste here]
+
+Produce the following from this single source:
+
+1. INSTAGRAM CAPTIONS (3): Hook → value → CTA. Each for a different reel angle.
+2. LINKEDIN POSTS (2): Professional, 150–250 words each, thought leadership angle.
+3. BLOG ARTICLE OUTLINE: SEO title, 5 H2 sections, meta description, target keyword.
+4. EMAIL NEWSLETTER: Subject line + 200-word email with CTA.
+5. CAROUSEL CONCEPT: 7-slide structure — cover, 5 content slides, CTA slide.
+6. LEAD MAGNET IDEA: Title + format + conversion angle + landing page headline.
+7. AD HOOKS (3): Scroll-stopping opening hooks for paid ad creatives.
+8. QUOTE GRAPHICS (3): Best soundbites from this content formatted as pull quotes.
+9. FAQ CONTENT: 3 questions this content answers that people actually search for.
+10. SPEAKING TOPIC: One keynote or workshop topic that could come from this content.
+
+Each piece should feel platform-native — not copied and slightly changed.</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="acc" id="s-offers">
+  <div class="ach" onclick="ta('s-offers')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="am"><div class="an">11</div><div class="at">Offer Promotion Frameworks</div><div class="as">How to promote each DGM service without being salesy — content angles and CTAs for all 5 core offers</div></div></div>
+    <div class="ar"><span class="abg abg-c">Offers</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 11</div><div class="st">Offer Promotion Frameworks</div><div class="ss">Each DGM service has its own problem, solution, content angles, and CTA. Use these frameworks when creating campaign content.</div><div class="sdiv"></div>
+    <div class="offer-grid">
+      <div class="offer-card"><div class="oc-tier">Offer 01</div><div class="oc-name">Podcast Authority System</div><div class="oc-desc"><strong>Problem:</strong> Expertise exists but isn't captured or distributed.<br><strong>Solution:</strong> Monthly podcast → complete marketing ecosystem.<br><strong>Angles:</strong> "One session = 15+ assets" · "Your expertise is your best marketing" · Client results<br><strong>CTA:</strong> Book a Podcast Discovery Call / Download the free guide</div></div>
+      <div class="offer-card"><div class="oc-tier">Offer 02</div><div class="oc-name">Brand Identity System</div><div class="oc-desc"><strong>Problem:</strong> Generic branding that doesn't command premium pricing.<br><strong>Solution:</strong> Premium brand identity that positions them as the expert.<br><strong>Angles:</strong> Before/after reveals · "Your brand is the first filter" · Premium vs. cheap<br><strong>CTA:</strong> Request a free brand review</div></div>
+      <div class="offer-card"><div class="oc-tier">Offer 03</div><div class="oc-name">Website & Funnel System</div><div class="oc-desc"><strong>Problem:</strong> Website exists but converts no one and builds no authority.<br><strong>Solution:</strong> High-converting website built as an authority and lead gen asset.<br><strong>Angles:</strong> "Your website works 24/7 or it doesn't work at all" · Site review clips<br><strong>CTA:</strong> Request a free website audit</div></div>
+      <div class="offer-card"><div class="oc-tier">Offer 04</div><div class="oc-name">Monthly Content System</div><div class="oc-desc"><strong>Problem:</strong> Posting inconsistently with no strategy or repurposing system.<br><strong>Solution:</strong> Monthly content retainer — DGM produces everything.<br><strong>Angles:</strong> "Consistency is a strategy" · Show the DGM production process · Calendar reveals<br><strong>CTA:</strong> Book a content strategy session</div></div>
+      <div class="offer-card"><div class="oc-tier">Offer 05</div><div class="oc-name">Client Acquisition System</div><div class="oc-desc"><strong>Problem:</strong> Great at the work but can't reliably generate new clients.<br><strong>Solution:</strong> Complete system: content → lead magnet → funnel → CRM → clients.<br><strong>Angles:</strong> "Content is not enough without conversion" · Funnel walkthroughs<br><strong>CTA:</strong> Book a growth strategy call</div></div>
+    </div>
+    <div class="pb">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>Offer Promotion Content Plan</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Create a 4-week content promotion plan for the following DGM service:
+
+SERVICE: [Offer name from the 5 above]
+TARGET AUDIENCE: [Who this service is for]
+PROMOTION-TO-EDUCATION RATIO: 25% promotion / 75% education
+
+Week 1 — Awareness:
+- 2 reels that introduce the problem this service solves (do not mention the service directly)
+- 1 LinkedIn post on why this problem is more expensive than it seems
+- 1 email: story about a client who had this problem
+
+Week 2 — Education:
+- 2 reels teaching the solution (how-to, frameworks, results)
+- 1 carousel: step-by-step visual of the approach
+- 1 email: "what the right solution looks like"
+
+Week 3 — Proof:
+- 1 case study reel: real client result (use DGM client examples)
+- 1 LinkedIn post: client transformation story
+- 1 email: client story with CTA
+
+Week 4 — Offer:
+- 1 reel: direct offer awareness ("what it looks like to work with us")
+- 1 LinkedIn post: clear service positioning
+- 1 email: direct offer email with booking CTA
+
+Write all copy in DGM brand voice: strategic, premium, educational, direct.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S12: LEAD GENERATION -->
+<div class="acc" id="s-leads">
+  <div class="ach" onclick="ta('s-leads')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="am"><div class="an">12</div><div class="at">Lead Generation Engine</div><div class="as">Audits, lead magnets, referrals, partnerships, and funnels — the complete DGM lead gen system</div></div></div>
+    <div class="ar"><span class="abg abg-c">Growth</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 12</div><div class="st">Lead Generation Engine</div><div class="ss">Lead generation for DGM is not just paid ads or cold outreach. It is a multi-channel system that creates inbound opportunities from authority, content, and relationships.</div><div class="sdiv"></div>
+    <div class="cg3">
+      <div class="card"><div class="cl">Inbound Lead Gen</div><div class="bl" style="border:none;padding:4px 0;background:none;margin:4px 0 0;"><ul><li>Content-driven inquiries from Instagram/LinkedIn</li><li>Google searches landing on blog/website</li><li>YouTube subscribers reaching out</li><li>Email list subscribers booking calls</li></ul></div></div>
+      <div class="card"><div class="cl">Outbound Lead Gen</div><div class="bl" style="border:none;padding:4px 0;background:none;margin:4px 0 0;"><ul><li>Proactive DM outreach after content engagement</li><li>Free content audits offered to prospects</li><li>Brand audits as conversation starters</li><li>Discovery call from website review offer</li></ul></div></div>
+      <div class="card"><div class="cl">Relationship Lead Gen</div><div class="bl" style="border:none;padding:4px 0;background:none;margin:4px 0 0;"><ul><li>Referrals from existing clients</li><li>Collaborations with complementary businesses</li><li>Local business event presence</li><li>Strategic partnerships (photographers, designers)</li></ul></div></div>
+    </div>
+    <div class="lc">Lead Generation Tactics — Monthly Rotation</div>
+    <div class="offer-grid">
+      <div class="offer-card"><div class="oc-tier">Tactic 01</div><div class="oc-name">Free Content Audit</div><div class="oc-desc">Offer a free 15-minute content audit to fitness professionals, entrepreneurs, or local businesses. Review their current content, identify 3 gaps, recommend 1 quick win. CTA at the end: "Here's what we'd build for you."</div></div>
+      <div class="offer-card"><div class="oc-tier">Tactic 02</div><div class="oc-name">Brand Audit Offer</div><div class="oc-desc">Review a prospect's logo, website, and social presence. Send a 3-point Loom or written review as a value-first outreach. Opens a natural conversation about improving it.</div></div>
+      <div class="offer-card"><div class="oc-tier">Tactic 03</div><div class="oc-name">Lead Magnet Funnel</div><div class="oc-desc">Promote one lead magnet per month (guide, checklist, framework). Drive traffic from reels and LinkedIn. Collect emails into GHL. Nurture with 5-email sequence toward discovery call.</div></div>
+      <div class="offer-card"><div class="oc-tier">Tactic 04</div><div class="oc-name">Referral Program</div><div class="oc-desc">Ask every active client for one referral per quarter. "Who do you know that needs what we built for you?" Incentivize with one free deliverable or service credit.</div></div>
+      <div class="offer-card"><div class="oc-tier">Tactic 05</div><div class="oc-name">Podcast Discovery Call</div><div class="oc-desc">Use Vercel discovery form as lead magnet entry point. Run DM campaigns: "DM us PODCAST to get our free Podcast Authority Guide." Qualify prospects through the form before discovery call.</div></div>
+      <div class="offer-card"><div class="oc-tier">Tactic 06</div><div class="oc-name">Partnership System</div><div class="oc-desc">Build referral relationships with complementary San Diego businesses: web developers, photographers, coaches, business coaches. Create mutual referral agreements. Each partner becomes a passive lead source.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S13: WEBSITE AUTHORITY -->
+<div class="acc" id="s-website">
+  <div class="ach" onclick="ta('s-website')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="am"><div class="an">13</div><div class="at">Monthly Website Authority System</div><div class="as">What to publish, update, and add to the DGM website every month</div></div></div>
+    <div class="ar"><span class="abg abg-c">Authority</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 13</div><div class="st">Monthly Website Authority System</div><div class="ss">The DGM website should grow every month. New work, new proof, new articles. A website that doesn't change tells Google — and clients — that nothing is happening.</div><div class="sdiv"></div>
+    <div class="hl">Every month the website should have something new. Not a redesign. New content, new work, new proof.</div>
+    <div class="cg2">
+      <div class="clbox">
+        <div class="clt">Monthly Website Checklist</div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Publish 1 new blog article (SEO-targeted, 800–1200 words)</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Add 1 new client project to portfolio</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Add 1 new case study or testimonial</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Update "Recent Work" or homepage project section</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Review service pages — any outdated examples to refresh?</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Confirm all CTAs are working and link to current offer</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Check page load speed (Google PageSpeed)</div></div>
+        <div class="cli" onclick="ck(this)"><div class="clb"></div><div class="cll">Review Google Analytics — what pages are getting traffic?</div></div>
+      </div>
+      <div class="bl"><div class="blt">Blog Article Topics — SEO Priorities</div><ul><li>Content marketing for fitness professionals</li><li>How to build authority online in San Diego</li><li>Podcast marketing for personal brands</li><li>Content strategy for local businesses</li><li>How to turn expertise into a lead generation system</li><li>Video marketing for [specific niche] in San Diego</li><li>Brand identity mistakes [niche] businesses make</li><li>Client acquisition systems for coaches and trainers</li></ul></div>
+    </div>
+  </div>
+</div>
+<!-- S14: 90-DAY ROADMAP -->
+<div class="acc" id="s-90day">
+  <div class="ach" onclick="ta('s-90day')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="am"><div class="an">14</div><div class="at">90-Day Growth Roadmap</div><div class="as">Month 1: Foundation · Month 2: Authority · Month 3: Lead Generation</div></div></div>
+    <div class="ar"><span class="abg abg-c">Roadmap</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 14</div><div class="st">90-Day Growth Roadmap</div><div class="ss">The first 90 days of running this system with discipline builds the infrastructure everything else runs on.</div><div class="sdiv"></div>
+    <div class="mo-grid">
+      <div class="mo-card">
+        <div class="mo-num">M1</div><div class="mo-name">Foundation</div>
+        <div class="bl" style="border:none;padding:0;background:none;"><ul>
+          <li>Run DGM Brand Context through all AI tools — establish templates</li>
+          <li>Run full competitor and market research (Section 04)</li>
+          <li>Define primary offer to promote this quarter</li>
+          <li>Select primary campaign (Section 06)</li>
+          <li>Set up content calendar and assign ownership</li>
+          <li>Conduct first content day using Section 07 checklist</li>
+          <li>Publish Month 1 blog article on website</li>
+          <li>Start Build In Public series on LinkedIn</li>
+          <li>Set up lead magnet funnel for primary offer</li>
+          <li>Launch weekly email newsletter</li>
+        </ul></div>
+      </div>
+      <div class="mo-card">
+        <div class="mo-num">M2</div><div class="mo-name">Authority</div>
+        <div class="bl" style="border:none;padding:0;background:none;"><ul>
+          <li>Publish first DGM case study (SD Auto Style, Cody Jensen, or Self Made)</li>
+          <li>Repurpose case study across all channels (Section 09)</li>
+          <li>Launch Authority & Opinion content pillar with 4 posts</li>
+          <li>Publish Month 2 blog article (SEO-targeted)</li>
+          <li>Conduct second content day — multiply using Section 10</li>
+          <li>Reach out to 5 warm prospects with free content or brand audit</li>
+          <li>Add new work to DGM website portfolio</li>
+          <li>Send 1 referral request to all active clients</li>
+          <li>Start LinkedIn posting consistently (3x per week)</li>
+        </ul></div>
+      </div>
+      <div class="mo-card">
+        <div class="mo-num">M3</div><div class="mo-name">Lead Generation</div>
+        <div class="bl" style="border:none;padding:0;background:none;"><ul>
+          <li>Launch lead magnet campaign with dedicated landing page</li>
+          <li>Run Podcast Authority or Client Acquisition campaign (Section 06)</li>
+          <li>Conduct outbound: 10 personalized messages to ideal prospects</li>
+          <li>Publish Month 3 blog article + add to content cluster</li>
+          <li>Review metrics: which content drove the most engagement?</li>
+          <li>Identify one partnership to pursue in Month 4</li>
+          <li>Add 2 testimonials or case studies to website</li>
+          <li>Plan next 90-day cycle based on what worked</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S15: 6-MONTH ROADMAP -->
+<div class="acc" id="s-6mo">
+  <div class="ach" onclick="ta('s-6mo')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="am"><div class="an">15</div><div class="at">6-Month Growth Roadmap</div><div class="as">Foundation → Authority → Content Engine → Lead Generation → Offer Expansion → Systemization</div></div></div>
+    <div class="ar"><span class="abg abg-c">Roadmap</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 15</div><div class="st">6-Month Growth Roadmap</div><div class="ss">The 6-phase plan for turning Daily Grind Media's marketing into a compounding growth engine.</div><div class="sdiv"></div>
+    <div class="rm">
+      <div class="rms"><div class="rmd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/></svg></div><div class="rmc"><div class="rmst">Phase 1 — Foundation (Month 1)</div><div class="rmss">Brand context set up. Research run. First campaign launched. Content day executed. Email newsletter started. Website updated.</div></div></div>
+      <div class="rms"><div class="rmd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="rmc"><div class="rmst">Phase 2 — Authority (Month 2)</div><div class="rmss">Case studies published and repurposed. Authority opinions launching on LinkedIn. Website growing with blog and portfolio. Referral ask sent to all clients.</div></div></div>
+      <div class="rms"><div class="rmd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg></div><div class="rmc"><div class="rmst">Phase 3 — Content Engine (Month 3)</div><div class="rmss">Content multiplication system fully operational. 2 content days per month. All pillars active. Cross-platform repurposing running consistently.</div></div></div>
+      <div class="rms"><div class="rmd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="rmc"><div class="rmst">Phase 4 — Lead Generation (Month 4)</div><div class="rmss">Lead magnet funnel live and generating opt-ins. Email list growing. Outbound outreach system running. 2+ partnerships established. Inbound from content increasing.</div></div></div>
+      <div class="rms"><div class="rmd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="rmc"><div class="rmst">Phase 5 — Offer Expansion (Month 5)</div><div class="rmss">New service or offer introduced based on market demand signals from Phase 4. Tier 2 markets (real estate, professional services) targeted for first time.</div></div></div>
+      <div class="rms"><div class="rmd"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div class="rmc"><div class="rmst">Phase 6 — Systemization (Month 6)</div><div class="rmss">Every workflow documented. Templates locked. Monthly system runs with minimal decision-making. Quarterly review and planning cycle established. DGM OS fully operational.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S16: MASTER PROMPT LIBRARY -->
+<div class="acc" id="s-prompts">
+  <div class="ach" onclick="ta('s-prompts')">
+    <div class="al"><div class="ai"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="am"><div class="an">16</div><div class="at">Master AI Prompt Library</div><div class="as">45+ copy-and-paste prompts for Perplexity, ChatGPT, and Claude — searchable and filtered by category</div></div></div>
+    <div class="ar"><span class="abg abg-g">Prompt Library</span><div class="achv"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div></div>
+  </div>
+  <div class="acb">
+    <div class="sey">Section 16 — Prompt Library</div><div class="st">Master AI Prompt Library</div><div class="ss">Every prompt begins with or references the DGM Brand Context from Section 00. Filter by tool or category.</div><div class="sdiv"></div>
+    <div class="pf" id="pf-bar">
+      <button class="pf-btn on" onclick="flt('all',this)">All Prompts</button>
+      <button class="pf-btn" onclick="flt('perplexity',this)">Perplexity</button>
+      <button class="pf-btn" onclick="flt('chatgpt',this)">ChatGPT</button>
+      <button class="pf-btn" onclick="flt('claude',this)">Claude</button>
+      <button class="pf-btn" onclick="flt('research',this)">Research</button>
+      <button class="pf-btn" onclick="flt('content',this)">Content</button>
+      <button class="pf-btn" onclick="flt('leads',this)">Lead Gen</button>
+      <button class="pf-btn" onclick="flt('strategy',this)">Strategy</button>
+    </div>
+
+    <!-- PERPLEXITY -->
+    <div class="ls" data-cat="perplexity research">Perplexity — Research</div>
+    <div class="pb" data-cat="perplexity research">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="tool-tag tt-p">Perplexity</span>Market Research — Fitness Professionals</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">Research the current marketing and content landscape for personal trainers and fitness professionals in the United States, with emphasis on San Diego, California.
+
+Find:
+1. What marketing channels are fitness professionals investing in most in 2024–2025?
+2. What content formats perform best for fitness trainers (video, podcast, blog)?
+3. What are the most common marketing mistakes fitness trainers make?
+4. What are the highest-converting lead generation strategies in the fitness coaching industry?
+5. What is the average marketing budget for an independent fitness trainer vs. a gym owner?
+6. What platforms are fitness professionals gaining the most clients from?
+
+Use current data. Cite sources. Focus on practical, actionable insights relevant to a premium content agency.</div>
+    </div>
+    <div class="pb" data-cat="perplexity research">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="tool-tag tt-p">Perplexity</span>Industry Trends — Content Marketing 2025</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">What are the most significant trends in content marketing, video marketing, and personal brand building happening right now in 2025?
+
+Research:
+1. What content formats are growing in engagement vs. declining?
+2. What role is AI playing in content creation for agencies and brand owners?
+3. What are businesses with strong personal brands doing differently in their content strategy?
+4. What is the future of podcasting as a marketing tool?
+5. What industries are investing most heavily in authority content right now?
+6. What does the data say about long-form vs. short-form content ROI?
+
+Provide specific data points, not general observations. Focus on B2B and professional services applications.</div>
+    </div>
+
+    <!-- CHATGPT -->
+    <div class="ls" data-cat="chatgpt content">ChatGPT — Content Creation</div>
+    <div class="pb" data-cat="chatgpt content">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-g">ChatGPT</span>Hook Generator — 20 Scroll-Stopping Hooks</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">Generate 20 scroll-stopping hooks for Daily Grind Media social media content.
+
+Context: Daily Grind Media is a premium content and marketing agency in San Diego. Our audience is fitness professionals, entrepreneurs, and local business owners who want to build authority and generate leads through content.
+
+Create hooks for these angles:
+- 5 hooks for "most businesses do this wrong" (marketing mistakes)
+- 5 hooks for authority building and positioning
+- 5 hooks for content ROI and lead generation
+- 5 hooks for client transformation stories
+
+Hook formats to use:
+- "The reason [common thing] isn't working is..."
+- "[Number] things I wish I knew about..."
+- "Nobody talks about this but..."
+- "After [number] years in [industry], I've learned..."
+- "If your [thing] isn't generating leads, read this"
+
+Keep every hook under 15 words. Make them specific and surprising — not generic.</div>
+    </div>
+    <div class="pb" data-cat="chatgpt content">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-g">ChatGPT</span>Reel Ideas — 15 Video Concepts for DGM</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">Generate 15 Instagram Reel concept ideas for Daily Grind Media.
+
+Daily Grind Media is a premium content marketing agency in San Diego. We help expertise-driven businesses build authority and generate leads. Our audience: fitness trainers, entrepreneurs, local business owners.
+
+Create reel concepts across these categories:
+- 5 Educational reels (teach one marketing or content concept)
+- 5 Behind-the-scenes reels (DGM production process, team, shoots)
+- 5 Authority/opinion reels (take a position on a marketing topic)
+
+For each reel provide:
+1. Hook (first 3 seconds)
+2. Main value delivered (10–25 seconds)
+3. CTA (final 3 seconds)
+4. On-screen text suggestions
+
+Keep every reel under 60 seconds when scripted. Avoid generic advice — every reel should feel like it came from someone who has done this work, not read about it.</div>
+    </div>
+    <div class="pb" data-cat="chatgpt content leads">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-g">ChatGPT</span>Lead Magnet Ideas — 10 Options for DGM</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">Generate 10 lead magnet ideas for Daily Grind Media that would attract fitness professionals, entrepreneurs, and local business owners.
+
+For each lead magnet include:
+1. Title (attention-grabbing, specific, benefit-clear)
+2. Format (checklist, guide, template, framework, ebook)
+3. Who it's for (specific audience)
+4. Core promise (what they'll have after consuming it)
+5. CTA at end of the lead magnet
+
+Ensure at least:
+- 3 that target fitness professionals specifically
+- 3 that target general entrepreneurs or business owners
+- 2 that target local San Diego businesses
+- 2 that target anyone considering a podcast as a marketing tool
+
+Make them specific and immediately useful — not vague "ultimate guides."</div>
+    </div>
+
+    <!-- CLAUDE -->
+    <div class="ls" data-cat="claude strategy">Claude — Strategy & Planning</div>
+    <div class="pb" data-cat="claude strategy">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>Monthly Opportunity Analysis</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Analyze the following information and identify the highest-priority opportunities for Daily Grind Media this month.
+
+CURRENT SITUATION:
+- Active clients: [list]
+- Capacity available: [hours/days for new client work or DGM marketing]
+- Last month's performance: [what worked, what didn't]
+- Current pipeline: [any prospects in conversation]
+
+RESEARCH FINDINGS (from Perplexity):
+[Paste your monthly research findings]
+
+Identify:
+1. TOP 3 OPPORTUNITIES: The highest-leverage moves DGM can make this month
+2. QUICK WINS: Things that can be done this week with immediate impact
+3. WHAT TO AVOID: What would distract from the primary focus
+4. RISK ASSESSMENT: What's the biggest threat to DGM's growth right now
+5. RECOMMENDED NEXT MOVE: The single most important action to take
+
+Be direct. Prioritize ruthlessly. One thing done well beats five things done halfway.</div>
+    </div>
+    <div class="pb" data-cat="claude content">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>Blog Article — DGM Authority</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Write an SEO-optimized blog article for the Daily Grind Media website.
+
+TOPIC: [specific topic]
+TARGET KEYWORD: [primary keyword — e.g., "content marketing for fitness trainers"]
+AUDIENCE: [specific reader — e.g., "personal trainers in San Diego who want to grow their client base"]
+INTENT: [informational / transactional / navigational]
+
+Article format:
+- SEO title (under 65 characters, includes keyword)
+- Meta description (150–160 characters, compelling)
+- Introduction (hook + problem + promise of article — 100–150 words)
+- 4–6 H2 sections (specific, actionable advice — 150–200 words each)
+- Conclusion (summary + soft CTA — 75–100 words)
+- Total: 900–1400 words
+
+Voice: Expert but accessible. No jargon. Direct and specific. Written by someone who does this work every day — not someone who researched it.
+
+The article should position DGM as the authority in this topic space without being a sales pitch.</div>
+    </div>
+    <div class="pb" data-cat="claude leads">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>Lead Magnet Creation</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Write the complete content for a Daily Grind Media lead magnet.
+
+LEAD MAGNET TITLE: [title]
+FORMAT: [checklist / guide / framework]
+TARGET AUDIENCE: [specific reader]
+CORE PROMISE: [what they'll have after reading it]
+
+Structure:
+1. COVER COPY: Title + 1-sentence description (goes on PDF cover)
+2. INTRODUCTION: Why this matters + what they'll get (100 words max)
+3. BODY CONTENT: Complete content for the lead magnet
+   - For checklists: numbered items with 1-sentence explanations
+   - For guides: 3–5 sections with 100–150 words each
+   - For frameworks: named steps with clear, actionable descriptions
+4. CLOSING CTA: 1 paragraph directing them to the next step with DGM
+5. BACK COVER: 3-sentence DGM description + contact info/social handles
+
+Tone: Premium, expert, and immediately useful. This represents DGM's quality standard — it should feel like it's worth $97, not a free PDF.</div>
+    </div>
+    <div class="pb" data-cat="claude content strategy">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>Email Campaign — 5-Email Nurture Sequence</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Write a 5-email nurture sequence for Daily Grind Media's email list.
+
+LEAD MAGNET THEY DOWNLOADED: [title of lead magnet]
+OFFER TO PROMOTE AT END: [DGM service or discovery call]
+AUDIENCE: [specific reader description]
+
+Email 1 — Welcome & Deliver (Day 0):
+Subject: [lead magnet title] is ready for you
+Deliver the asset + brief welcome + what to expect from future emails. 100–150 words.
+
+Email 2 — Authority (Day 2):
+Teach one insight related to the lead magnet topic. Build credibility. 150–200 words.
+
+Email 3 — Story (Day 4):
+Share a client success story relevant to this audience. Specific result. 150–200 words.
+
+Email 4 — Reframe (Day 6):
+Challenge one belief or mistake this audience commonly has. Contrarian and direct. 150 words.
+
+Email 5 — Invitation (Day 9):
+Soft offer: invite them to learn more or book a discovery call. Not pushy — just direct. 150 words.
+
+DGM voice: strategic, premium, educational, direct. Never salesy. Every email should deliver standalone value.</div>
+    </div>
+    <div class="pb" data-cat="claude strategy leads">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>Outreach Message — DM / Email Prospecting</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Write 5 outreach message variations for Daily Grind Media to send to potential clients.
+
+PROSPECT TYPE: [fitness trainer / local business owner / entrepreneur / real estate professional]
+OUTREACH CHANNEL: [Instagram DM / LinkedIn message / cold email]
+TRIGGER: [they engaged with our content / mutual connection / I noticed their work online / saw them at event]
+OFFER: [free content audit / free brand review / free podcast discovery call / general introduction]
+
+For each message:
+- Under 100 words
+- Opens with something specific about them (not generic)
+- Delivers value or insight before making any ask
+- One clear, low-friction CTA
+- DGM voice: confident, premium, not desperate or salesy
+
+These messages should feel like they're from a strategic advisor, not a vendor pitching services.</div>
+    </div>
+    <div class="pb" data-cat="claude content leads">
+      <div class="pbl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tool-tag tt-c">Claude</span>LinkedIn Article — Thought Leadership</div>
+      <button class="cpb" onclick="cp(this)">Copy</button>
+      <div class="pt">[PASTE DGM BRAND CONTEXT FROM SECTION 00]
+
+Write a LinkedIn article for Daily Grind Media that builds authority and attracts our ideal clients.
+
+TOPIC: [specific topic — e.g., "Why most fitness coaches are invisible online and what to do about it"]
+AUDIENCE: [specific LinkedIn reader]
+GOAL: Position DGM as the expert in this space + soft CTA toward discovery
+
+Structure:
+- Hook paragraph: Bold claim or observation (100 words max)
+- Problem section: Expand on why this is a real issue. Specific and credible. (150 words)
+- Insight section: What most people are missing. Your POV. (200 words)
+- Solution section: What the right approach looks like. Practical. (200 words)
+- Closing: 1–2 sentences summary + CTA (connect with DGM / comment / book a call)
+
+Total: 700–900 words.
+Tone: Expert, direct, specific. Sound like someone who has done this work — not someone who read about it.
+No buzzwords. No vague encouragement. Make a clear argument and support it.</div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+function ta(id){const e=document.getElementById(id);if(e){e.classList.toggle('open');sv();}}
+function oa(id){const e=document.getElementById(id);if(e&&!e.classList.contains('open')){e.classList.add('open');sv();}}
+function exAll(){document.querySelectorAll('.acc').forEach(e=>e.classList.add('open'));sv();}
+function caAll(){document.querySelectorAll('.acc').forEach(e=>e.classList.remove('open'));sv();}
+function sv(){const o=Array.from(document.querySelectorAll('.acc.open')).map(e=>e.id);localStorage.setItem('dgm_mgs_acc',JSON.stringify(o));}
+function lv(){try{const s=JSON.parse(localStorage.getItem('dgm_mgs_acc')||'[]');s.forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('open');});}catch(e){}}
+
+function cp(btn){
+  const t=btn.parentElement.querySelector('.pt');
+  navigator.clipboard.writeText(t.textContent.trim()).then(()=>{
+    btn.textContent='Copied!';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('ok');},2000);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=t.textContent.trim();
+    document.body.appendChild(ta);ta.select();document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent='Copied!';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('ok');},2000);
+  });
+}
+
+function ck(el){
+  el.classList.toggle('dn');
+  const all=Array.from(document.querySelectorAll('.cli'));
+  const i=all.indexOf(el);
+  localStorage.setItem('dgm_mgs_cl_'+i,el.classList.contains('dn')?'1':'0');
+}
+function lck(){
+  document.querySelectorAll('.cli').forEach((el,i)=>{
+    if(localStorage.getItem('dgm_mgs_cl_'+i)==='1')el.classList.add('dn');
+  });
+}
+
+function flt(cat,btn){
+  document.querySelectorAll('.pf-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const items=document.querySelectorAll('#s-prompts .pb, #s-prompts .ls');
+  items.forEach(el=>{
+    if(cat==='all'){el.style.display='';return;}
+    const c=(el.dataset.cat||'').toLowerCase();
+    el.style.display=c.includes(cat)?'':'none';
+  });
+}
+
+function srchSec(q){
+  const qt=q.trim().toLowerCase();
+  document.querySelectorAll('.acc').forEach(sec=>{
+    if(!qt){sec.style.display='';return;}
+    const t=((sec.querySelector('.at')||{}).textContent||'')
+      +((sec.querySelector('.as')||{}).textContent||'')
+      +((sec.querySelector('.acb')||{}).textContent||'');
+    sec.style.display=t.toLowerCase().includes(qt)?'':'none';
+  });
+}
+
+const accs=document.querySelectorAll('.acc[id]');
+const navLinks=document.querySelectorAll('.ni[href]');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const id=e.target.id;
+      navLinks.forEach(n=>n.classList.toggle('act',n.getAttribute('href')==='#'+id));
+    }
+  });
+},{rootMargin:'-15% 0px -75% 0px'});
+accs.forEach(s=>obs.observe(s));
+
+lv();lck();
+</script>
+</body>
+</html>
